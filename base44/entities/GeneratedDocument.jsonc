@@ -1,0 +1,67 @@
+{
+  "name": "GeneratedDocument",
+  "type": "object",
+  "properties": {
+    "document_name": {
+      "type": "string",
+      "description": "Name of the generated document"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "offer_letter",
+        "employment_contract",
+        "termination_letter",
+        "promotion_letter",
+        "salary_revision",
+        "experience_certificate",
+        "warning_letter",
+        "policy_update"
+      ]
+    },
+    "template_id": {
+      "type": "string",
+      "description": "Reference to DocumentTemplate used"
+    },
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "content": {
+      "type": "string",
+      "description": "Final generated document content"
+    },
+    "additional_data": {
+      "type": "string",
+      "description": "JSON string of additional data used in generation"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_review",
+        "approved",
+        "sent",
+        "signed"
+      ],
+      "default": "draft"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "description": "User who reviewed the document"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "document_name",
+    "document_type",
+    "employee_id",
+    "content"
+  ]
+}

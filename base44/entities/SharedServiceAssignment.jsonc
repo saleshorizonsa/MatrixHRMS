@@ -1,0 +1,70 @@
+{
+  "name": "SharedServiceAssignment",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee providing the service"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "Reference to Company receiving the service"
+    },
+    "service_type": {
+      "type": "string",
+      "enum": [
+        "it_support",
+        "hr_services",
+        "finance",
+        "legal",
+        "facilities",
+        "procurement",
+        "other"
+      ],
+      "description": "Type of shared service provided"
+    },
+    "allocation_percentage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Percentage of time allocated to this company"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date",
+      "description": "Start date of assignment"
+    },
+    "effective_to": {
+      "type": "string",
+      "format": "date",
+      "description": "End date of assignment (optional)"
+    },
+    "cost_allocation_amount": {
+      "type": "number",
+      "default": 0,
+      "description": "Monthly cost allocated to this company"
+    },
+    "responsibilities": {
+      "type": "string",
+      "description": "Specific responsibilities for this company"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "pending"
+      ],
+      "default": "active"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "company_id",
+    "service_type",
+    "effective_from"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Dependent",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "relationship": {
+      "type": "string",
+      "enum": [
+        "spouse",
+        "child",
+        "parent",
+        "sibling",
+        "other"
+      ]
+    },
+    "date_of_birth": {
+      "type": "string",
+      "format": "date"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female"
+      ]
+    },
+    "national_id": {
+      "type": "string",
+      "description": "National ID or Iqama"
+    },
+    "passport_number": {
+      "type": "string"
+    },
+    "is_beneficiary": {
+      "type": "boolean",
+      "default": false,
+      "description": "Insurance beneficiary"
+    },
+    "contact_number": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "full_name",
+    "relationship"
+  ]
+}

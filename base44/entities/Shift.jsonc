@@ -1,0 +1,93 @@
+{
+  "name": "Shift",
+  "type": "object",
+  "properties": {
+    "shift_name": {
+      "type": "string",
+      "description": "Name of the shift"
+    },
+    "shift_code": {
+      "type": "string",
+      "description": "Unique shift code"
+    },
+    "shift_type": {
+      "type": "string",
+      "enum": [
+        "morning",
+        "evening",
+        "night",
+        "flexible",
+        "rotating"
+      ],
+      "default": "morning"
+    },
+    "start_time": {
+      "type": "string",
+      "description": "Shift start time (HH:MM format)"
+    },
+    "end_time": {
+      "type": "string",
+      "description": "Shift end time (HH:MM format)"
+    },
+    "break_duration": {
+      "type": "number",
+      "description": "Break duration in minutes",
+      "default": 60
+    },
+    "working_hours": {
+      "type": "number",
+      "description": "Total working hours per shift"
+    },
+    "grace_period_in": {
+      "type": "number",
+      "description": "Grace period for clock-in in minutes",
+      "default": 15
+    },
+    "grace_period_out": {
+      "type": "number",
+      "description": "Grace period for clock-out in minutes",
+      "default": 15
+    },
+    "overtime_applicable": {
+      "type": "boolean",
+      "default": true
+    },
+    "working_days": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "sunday",
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday"
+        ]
+      },
+      "description": "Working days for this shift"
+    },
+    "department": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "color_code": {
+      "type": "string",
+      "description": "Color for calendar display",
+      "default": "#10b981"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "shift_name",
+    "start_time",
+    "end_time",
+    "working_hours"
+  ]
+}

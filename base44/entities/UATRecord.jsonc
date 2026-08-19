@@ -1,0 +1,103 @@
+{
+  "name": "UATRecord",
+  "type": "object",
+  "properties": {
+    "module_group": {
+      "type": "string",
+      "description": "Top-level navigation group (e.g., 'Personal Administration', 'Compensation')"
+    },
+    "page_name": {
+      "type": "string",
+      "description": "Internal page name as referenced in navigation (e.g., 'Employees', 'Onboarding')"
+    },
+    "page_label": {
+      "type": "string",
+      "description": "Human-readable page label"
+    },
+    "sub_module": {
+      "type": "string",
+      "description": "Optional sub-module, tab, or component name being tested"
+    },
+    "entity_name": {
+      "type": "string",
+      "description": "Optional entity the tested record belongs to"
+    },
+    "entity_record_id": {
+      "type": "string",
+      "description": "Optional reference to a specific entity record under test"
+    },
+    "entity_record_label": {
+      "type": "string",
+      "description": "Optional human-readable label for the referenced record"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "passed",
+        "failed",
+        "in_progress"
+      ],
+      "default": "pending",
+      "description": "Current UAT sign-off status"
+    },
+    "comments": {
+      "type": "string",
+      "description": "Tester feedback or issue details (mandatory when status is failed)"
+    },
+    "signed_by_id": {
+      "type": "string",
+      "description": "User ID of the tester who signed off"
+    },
+    "signed_by_name": {
+      "type": "string",
+      "description": "Display name of the tester"
+    },
+    "signature_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of the sign-off"
+    },
+    "previous_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "passed",
+        "failed",
+        "in_progress"
+      ],
+      "description": "Status before the most recent change"
+    },
+    "history": {
+      "type": "array",
+      "description": "Audit trail of status changes",
+      "items": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "comments": {
+            "type": "string"
+          },
+          "signed_by_id": {
+            "type": "string"
+          },
+          "signed_by_name": {
+            "type": "string"
+          },
+          "signature_date": {
+            "type": "string"
+          }
+        }
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "module_group",
+    "page_name",
+    "page_label",
+    "status"
+  ]
+}

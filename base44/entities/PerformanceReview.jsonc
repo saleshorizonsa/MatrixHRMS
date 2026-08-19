@@ -1,0 +1,156 @@
+{
+  "name": "PerformanceReview",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "reviewer_id": {
+      "type": "string",
+      "description": "Reference to reviewer (manager)"
+    },
+    "review_period": {
+      "type": "string",
+      "description": "Review period (Q1 2025, Annual 2024, etc.)"
+    },
+    "review_type": {
+      "type": "string",
+      "enum": [
+        "quarterly",
+        "mid_year",
+        "annual",
+        "probation",
+        "project_based"
+      ],
+      "default": "quarterly"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "self_assessment_pending",
+        "manager_review_pending",
+        "completed",
+        "acknowledged"
+      ],
+      "default": "draft"
+    },
+    "overall_rating": {
+      "type": "number",
+      "description": "Overall performance rating (1-5)",
+      "default": 0
+    },
+    "quality_of_work": {
+      "type": "number",
+      "description": "Rating 1-5",
+      "default": 0
+    },
+    "productivity": {
+      "type": "number",
+      "description": "Rating 1-5",
+      "default": 0
+    },
+    "communication": {
+      "type": "number",
+      "description": "Rating 1-5",
+      "default": 0
+    },
+    "teamwork": {
+      "type": "number",
+      "description": "Rating 1-5",
+      "default": 0
+    },
+    "initiative": {
+      "type": "number",
+      "description": "Rating 1-5",
+      "default": 0
+    },
+    "attendance_punctuality": {
+      "type": "number",
+      "description": "Rating 1-5",
+      "default": 0
+    },
+    "technical_skills": {
+      "type": "number",
+      "description": "Rating 1-5",
+      "default": 0
+    },
+    "leadership": {
+      "type": "number",
+      "description": "Rating 1-5",
+      "default": 0
+    },
+    "strengths": {
+      "type": "string",
+      "description": "Employee strengths"
+    },
+    "areas_for_improvement": {
+      "type": "string",
+      "description": "Areas needing improvement"
+    },
+    "achievements": {
+      "type": "string",
+      "description": "Key achievements during period"
+    },
+    "manager_comments": {
+      "type": "string",
+      "description": "Manager's overall comments"
+    },
+    "self_assessment_comments": {
+      "type": "string",
+      "description": "Employee's self-assessment"
+    },
+    "development_plan": {
+      "type": "string",
+      "description": "Development and training plan"
+    },
+    "goals_met": {
+      "type": "number",
+      "description": "Number of goals met",
+      "default": 0
+    },
+    "total_goals": {
+      "type": "number",
+      "description": "Total goals for period",
+      "default": 0
+    },
+    "recommended_action": {
+      "type": "string",
+      "enum": [
+        "promotion",
+        "salary_increase",
+        "bonus",
+        "training",
+        "pip",
+        "no_action"
+      ],
+      "description": "Recommended action"
+    },
+    "employee_acknowledgment": {
+      "type": "boolean",
+      "default": false
+    },
+    "employee_comments": {
+      "type": "string",
+      "description": "Employee's comments on review"
+    },
+    "acknowledgment_date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "employee_id",
+    "review_period",
+    "review_type"
+  ]
+}

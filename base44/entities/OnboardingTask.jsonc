@@ -1,0 +1,118 @@
+{
+  "name": "OnboardingTask",
+  "type": "object",
+  "properties": {
+    "checklist_id": {
+      "type": "string",
+      "description": "Reference to OnboardingChecklist"
+    },
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to new hire Employee"
+    },
+    "task_title": {
+      "type": "string",
+      "description": "Task title"
+    },
+    "task_description": {
+      "type": "string",
+      "description": "Detailed task description"
+    },
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "document_submission",
+        "training",
+        "meeting",
+        "system_access",
+        "equipment_setup",
+        "policy_review",
+        "orientation",
+        "general"
+      ],
+      "default": "general"
+    },
+    "assigned_to": {
+      "type": "string",
+      "enum": [
+        "new_hire",
+        "manager",
+        "hr",
+        "it"
+      ],
+      "default": "new_hire",
+      "description": "Who is responsible for this task"
+    },
+    "assigned_user_id": {
+      "type": "string",
+      "description": "Specific user assigned (e.g., manager ID)"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "day_number": {
+      "type": "number",
+      "description": "Day of onboarding (e.g., Day 1, Day 7)",
+      "default": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "in_progress",
+        "completed",
+        "overdue",
+        "skipped"
+      ],
+      "default": "not_started"
+    },
+    "completed_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "completed_by": {
+      "type": "string",
+      "description": "User who completed the task"
+    },
+    "requires_document": {
+      "type": "boolean",
+      "default": false
+    },
+    "requires_signature": {
+      "type": "boolean",
+      "default": false
+    },
+    "document_url": {
+      "type": "string",
+      "description": "Submitted document URL"
+    },
+    "signature_data": {
+      "type": "string",
+      "description": "E-signature data or URL"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number",
+      "description": "Task order in checklist",
+      "default": 0
+    }
+  },
+  "required": [
+    "employee_id",
+    "task_title",
+    "assigned_to"
+  ]
+}

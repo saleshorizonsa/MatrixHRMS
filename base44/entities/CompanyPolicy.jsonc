@@ -1,0 +1,64 @@
+{
+  "name": "CompanyPolicy",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Policy title"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "hr_policies",
+        "it_policies",
+        "safety_policies",
+        "code_of_conduct",
+        "benefits",
+        "leave_policy",
+        "general",
+        "other"
+      ],
+      "default": "general"
+    },
+    "description": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string",
+      "description": "Policy content or summary"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "Policy document file"
+    },
+    "version": {
+      "type": "string",
+      "default": "1.0"
+    },
+    "effective_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "requires_acknowledgment": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether employees must acknowledge reading this policy"
+    },
+    "department": {
+      "type": "string",
+      "description": "Specific department if policy is department-specific"
+    }
+  },
+  "required": [
+    "title",
+    "category"
+  ]
+}

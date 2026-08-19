@@ -1,0 +1,88 @@
+{
+  "name": "OffboardingTask",
+  "type": "object",
+  "properties": {
+    "offboarding_process_id": {
+      "type": "string",
+      "description": "Reference to OffboardingProcess"
+    },
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "task_name": {
+      "type": "string",
+      "description": "Name of the offboarding task"
+    },
+    "task_description": {
+      "type": "string",
+      "description": "Detailed description of the task"
+    },
+    "assigned_to_role": {
+      "type": "string",
+      "enum": [
+        "hr",
+        "it",
+        "manager",
+        "finance",
+        "employee",
+        "admin"
+      ],
+      "description": "Department/role responsible for the task"
+    },
+    "assigned_to_user": {
+      "type": "string",
+      "description": "Specific user assigned to complete the task"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "completed",
+        "blocked"
+      ],
+      "default": "pending"
+    },
+    "completed_by": {
+      "type": "string",
+      "description": "User who completed the task"
+    },
+    "completion_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "requires_documentation": {
+      "type": "boolean",
+      "default": false
+    },
+    "document_url": {
+      "type": "string",
+      "description": "Supporting document for task completion"
+    }
+  },
+  "required": [
+    "offboarding_process_id",
+    "employee_id",
+    "task_name",
+    "assigned_to_role",
+    "due_date"
+  ]
+}

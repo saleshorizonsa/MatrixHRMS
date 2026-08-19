@@ -1,0 +1,62 @@
+{
+  "name": "TrainingSession",
+  "type": "object",
+  "properties": {
+    "program_id": {
+      "type": "string",
+      "description": "Reference to TrainingProgram"
+    },
+    "session_name": {
+      "type": "string",
+      "description": "Session title or batch name"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "start_time": {
+      "type": "string",
+      "description": "Session start time (HH:MM)"
+    },
+    "end_time": {
+      "type": "string",
+      "description": "Session end time (HH:MM)"
+    },
+    "location": {
+      "type": "string",
+      "description": "Training location or meeting link"
+    },
+    "instructor": {
+      "type": "string"
+    },
+    "max_participants": {
+      "type": "number"
+    },
+    "enrolled_count": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "in_progress",
+        "completed",
+        "cancelled"
+      ],
+      "default": "scheduled"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "program_id",
+    "session_name",
+    "start_date"
+  ]
+}

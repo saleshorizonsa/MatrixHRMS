@@ -1,0 +1,51 @@
+{
+  "name": "PunchEvent",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the punch event"
+    },
+    "timestamp": {
+      "type": "string",
+      "description": "Full timestamp of the punch (ISO format)"
+    },
+    "punch_type": {
+      "type": "string",
+      "enum": [
+        "clock_in",
+        "clock_out",
+        "break_start",
+        "break_end"
+      ],
+      "description": "Type of punch event"
+    },
+    "shift_id": {
+      "type": "string",
+      "description": "Reference to the assigned Shift"
+    },
+    "location": {
+      "type": "string",
+      "description": "Location coordinates or address"
+    },
+    "ip_address": {
+      "type": "string",
+      "description": "IP address of the device"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes"
+    }
+  },
+  "required": [
+    "employee_id",
+    "date",
+    "timestamp",
+    "punch_type"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "name": "LeaveBalance",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "leave_type": {
+      "type": "string",
+      "enum": [
+        "annual",
+        "sick",
+        "maternity",
+        "paternity",
+        "unpaid",
+        "hajj",
+        "marriage",
+        "bereavement",
+        "emergency"
+      ],
+      "description": "Type of leave"
+    },
+    "year": {
+      "type": "number",
+      "description": "Leave balance year"
+    },
+    "total_entitled": {
+      "type": "number",
+      "description": "Total leave days entitled per year",
+      "default": 0
+    },
+    "used": {
+      "type": "number",
+      "description": "Days used",
+      "default": 0
+    },
+    "pending": {
+      "type": "number",
+      "description": "Days pending approval",
+      "default": 0
+    },
+    "remaining": {
+      "type": "number",
+      "description": "Days remaining",
+      "default": 0
+    },
+    "carried_forward": {
+      "type": "number",
+      "description": "Total days carried from previous years (calculated field)",
+      "default": 0
+    },
+    "carried_forward_details": {
+      "type": "array",
+      "description": "Detailed breakdown of carried forward days by source year",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from_year": {
+            "type": "number",
+            "description": "Source year of the carried forward days"
+          },
+          "days": {
+            "type": "number",
+            "description": "Number of days carried forward from that year"
+          }
+        }
+      },
+      "default": []
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "leave_type",
+    "year"
+  ]
+}

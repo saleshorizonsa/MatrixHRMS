@@ -1,0 +1,38 @@
+{
+  "name": "OnboardingChecklist",
+  "type": "object",
+  "properties": {
+    "checklist_name": {
+      "type": "string",
+      "description": "Name of the checklist template"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the checklist"
+    },
+    "department": {
+      "type": "string",
+      "description": "Department this checklist is for"
+    },
+    "job_role": {
+      "type": "string",
+      "description": "Job role this checklist applies to"
+    },
+    "duration_days": {
+      "type": "number",
+      "description": "Expected duration in days",
+      "default": 30
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "created_by": {
+      "type": "string",
+      "description": "HR user who created the checklist"
+    }
+  },
+  "required": [
+    "checklist_name"
+  ]
+}

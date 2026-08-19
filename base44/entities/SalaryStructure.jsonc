@@ -1,0 +1,58 @@
+{
+  "name": "SalaryStructure",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "basic_salary": {
+      "type": "number",
+      "description": "Basic salary component"
+    },
+    "housing_allowance": {
+      "type": "number",
+      "description": "Housing allowance (typically 25% of basic)"
+    },
+    "transport_allowance": {
+      "type": "number",
+      "description": "Transportation allowance"
+    },
+    "food_allowance": {
+      "type": "number",
+      "default": 0
+    },
+    "mobile_allowance": {
+      "type": "number",
+      "default": 0
+    },
+    "other_allowances": {
+      "type": "number",
+      "default": 0
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "effective_to": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "basic_salary",
+    "effective_from"
+  ]
+}

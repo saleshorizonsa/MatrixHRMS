@@ -1,0 +1,77 @@
+{
+  "name": "TrainingEnrollment",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "program_id": {
+      "type": "string",
+      "description": "Reference to TrainingProgram"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Reference to TrainingSession"
+    },
+    "enrollment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "enrolled",
+        "in_progress",
+        "completed",
+        "withdrawn",
+        "failed",
+        "no_show"
+      ],
+      "default": "enrolled"
+    },
+    "completion_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "score": {
+      "type": "number",
+      "description": "Assessment score (if applicable)"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "certificate_url": {
+      "type": "string",
+      "description": "Link to certificate"
+    },
+    "certificate_expiry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "feedback_rating": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Participant feedback rating"
+    },
+    "feedback_comments": {
+      "type": "string"
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "Manager who approved enrollment"
+    },
+    "cost": {
+      "type": "number",
+      "default": 0
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "program_id"
+  ]
+}

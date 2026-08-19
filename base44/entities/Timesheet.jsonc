@@ -1,0 +1,90 @@
+{
+  "name": "Timesheet",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "period_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "period_end": {
+      "type": "string",
+      "format": "date"
+    },
+    "total_working_days": {
+      "type": "number"
+    },
+    "days_present": {
+      "type": "number",
+      "default": 0
+    },
+    "days_absent": {
+      "type": "number",
+      "default": 0
+    },
+    "days_on_leave": {
+      "type": "number",
+      "default": 0
+    },
+    "late_arrivals": {
+      "type": "number",
+      "default": 0
+    },
+    "early_departures": {
+      "type": "number",
+      "default": 0
+    },
+    "total_hours_worked": {
+      "type": "number",
+      "default": 0
+    },
+    "regular_hours": {
+      "type": "number",
+      "default": 0
+    },
+    "overtime_hours": {
+      "type": "number",
+      "default": 0
+    },
+    "overtime_amount": {
+      "type": "number",
+      "description": "Overtime payment amount",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "submitted",
+        "approved",
+        "rejected"
+      ],
+      "default": "draft"
+    },
+    "submitted_by": {
+      "type": "string"
+    },
+    "submitted_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "period_start",
+    "period_end"
+  ]
+}

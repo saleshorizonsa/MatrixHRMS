@@ -1,0 +1,37 @@
+{
+  "name": "DashboardLayout",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user who owns this layout"
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "order": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "List of dashboard cards with their configuration"
+    },
+    "layout_name": {
+      "type": "string",
+      "default": "default",
+      "description": "Name of the layout configuration"
+    }
+  },
+  "required": [
+    "user_email",
+    "cards"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "name": "Budget",
+  "type": "object",
+  "properties": {
+    "budget_year": {
+      "type": "number",
+      "description": "Fiscal year for the budget"
+    },
+    "budget_period": {
+      "type": "string",
+      "description": "Period (e.g., 2025-Q1, 2025-Annual)"
+    },
+    "department": {
+      "type": "string",
+      "description": "Department name"
+    },
+    "cost_center": {
+      "type": "string",
+      "description": "Cost center code linked to this budget"
+    },
+    "position_id": {
+      "type": "string",
+      "description": "Reference to Position entity (optional)"
+    },
+    "budget_type": {
+      "type": "string",
+      "enum": [
+        "departmental",
+        "position",
+        "total_headcount"
+      ],
+      "default": "departmental",
+      "description": "Type of budget allocation"
+    },
+    "allocated_headcount": {
+      "type": "number",
+      "description": "Number of positions budgeted"
+    },
+    "budgeted_salary_cost": {
+      "type": "number",
+      "description": "Total budgeted salary cost"
+    },
+    "budgeted_benefits_cost": {
+      "type": "number",
+      "default": 0,
+      "description": "Budgeted benefits and allowances"
+    },
+    "budgeted_gosi_cost": {
+      "type": "number",
+      "default": 0,
+      "description": "Budgeted GOSI contributions"
+    },
+    "total_budgeted_cost": {
+      "type": "number",
+      "description": "Total budgeted cost (salary + benefits + GOSI)"
+    },
+    "actual_headcount": {
+      "type": "number",
+      "default": 0,
+      "description": "Actual number of employees"
+    },
+    "actual_salary_cost": {
+      "type": "number",
+      "default": 0,
+      "description": "Actual salary costs incurred"
+    },
+    "actual_benefits_cost": {
+      "type": "number",
+      "default": 0,
+      "description": "Actual benefits costs"
+    },
+    "actual_gosi_cost": {
+      "type": "number",
+      "default": 0,
+      "description": "Actual GOSI costs"
+    },
+    "total_actual_cost": {
+      "type": "number",
+      "default": 0,
+      "description": "Total actual costs"
+    },
+    "variance": {
+      "type": "number",
+      "default": 0,
+      "description": "Budget variance (budgeted - actual)"
+    },
+    "variance_percentage": {
+      "type": "number",
+      "default": 0,
+      "description": "Variance as percentage"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "approved",
+        "active",
+        "exceeded",
+        "closed"
+      ],
+      "default": "draft"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "budget_year",
+    "budget_period",
+    "budget_type",
+    "total_budgeted_cost"
+  ]
+}

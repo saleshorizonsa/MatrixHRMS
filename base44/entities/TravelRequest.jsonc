@@ -1,0 +1,180 @@
+{
+  "name": "TravelRequest",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "request_type": {
+      "type": "string",
+      "enum": [
+        "domestic",
+        "international"
+      ],
+      "default": "domestic",
+      "description": "Type of travel"
+    },
+    "purpose": {
+      "type": "string",
+      "description": "Purpose of travel"
+    },
+    "destination": {
+      "type": "string",
+      "description": "Travel destination"
+    },
+    "departure_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "return_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "duration_days": {
+      "type": "number",
+      "description": "Number of days"
+    },
+    "estimated_cost": {
+      "type": "number",
+      "description": "Estimated total cost in SAR",
+      "default": 0
+    },
+    "flight_required": {
+      "type": "boolean",
+      "default": false
+    },
+    "hotel_required": {
+      "type": "boolean",
+      "default": false
+    },
+    "car_rental_required": {
+      "type": "boolean",
+      "default": false
+    },
+    "flight_cost": {
+      "type": "number",
+      "default": 0
+    },
+    "hotel_cost": {
+      "type": "number",
+      "default": 0
+    },
+    "car_rental_cost": {
+      "type": "number",
+      "default": 0
+    },
+    "other_costs": {
+      "type": "number",
+      "default": 0
+    },
+    "advance_required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether advance payment is needed"
+    },
+    "advance_amount": {
+      "type": "number",
+      "default": 0,
+      "description": "Advance payment amount"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "completed",
+        "cancelled"
+      ],
+      "default": "pending"
+    },
+    "manager_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "Manager approval status"
+    },
+    "manager_approved_by": {
+      "type": "string",
+      "description": "Manager who approved/rejected"
+    },
+    "manager_approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "manager_comments": {
+      "type": "string"
+    },
+    "finance_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "not_required"
+      ],
+      "default": "pending",
+      "description": "Finance/Procurement approval status"
+    },
+    "finance_approved_by": {
+      "type": "string",
+      "description": "Finance user who approved/rejected"
+    },
+    "finance_approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "finance_comments": {
+      "type": "string"
+    },
+    "current_approver_role": {
+      "type": "string",
+      "enum": [
+        "manager",
+        "finance",
+        "completed"
+      ],
+      "default": "manager",
+      "description": "Current stage in approval workflow"
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "Approver employee ID (deprecated)"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "booking_status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "in_progress",
+        "completed"
+      ],
+      "default": "not_started"
+    },
+    "booking_reference": {
+      "type": "string",
+      "description": "Booking confirmation reference"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "purpose",
+    "destination",
+    "departure_date",
+    "return_date"
+  ]
+}

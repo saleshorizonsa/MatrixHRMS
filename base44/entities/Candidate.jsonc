@@ -1,0 +1,144 @@
+{
+  "name": "Candidate",
+  "type": "object",
+  "properties": {
+    "requisition_id": {
+      "type": "string",
+      "description": "Reference to JobRequisition"
+    },
+    "first_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "nationality": {
+      "type": "string"
+    },
+    "current_location": {
+      "type": "string"
+    },
+    "resume_url": {
+      "type": "string",
+      "description": "Link to uploaded resume"
+    },
+    "linkedin_profile": {
+      "type": "string"
+    },
+    "current_employer": {
+      "type": "string"
+    },
+    "current_job_title": {
+      "type": "string"
+    },
+    "years_of_experience": {
+      "type": "number"
+    },
+    "expected_salary": {
+      "type": "number"
+    },
+    "notice_period": {
+      "type": "number",
+      "description": "Notice period in days"
+    },
+    "application_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "website",
+        "linkedin",
+        "referral",
+        "job_board",
+        "recruiter",
+        "walk_in",
+        "other"
+      ],
+      "default": "website"
+    },
+    "referral_employee_id": {
+      "type": "string",
+      "description": "Employee who referred this candidate"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "applied",
+        "screening",
+        "phone_interview",
+        "technical_test",
+        "in_person_interview",
+        "final_interview",
+        "offer_extended",
+        "offer_accepted",
+        "offer_rejected",
+        "hired",
+        "rejected",
+        "withdrawn"
+      ],
+      "default": "applied"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "rejected",
+        "withdrawn",
+        "hired",
+        "on_hold"
+      ],
+      "default": "active"
+    },
+    "overall_rating": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Overall candidate rating (1-5)"
+    },
+    "screening_notes": {
+      "type": "string"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "offer_salary": {
+      "type": "number",
+      "description": "Salary offered to candidate"
+    },
+    "offer_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "offer_acceptance_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "expected_join_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "hired_as_employee_id": {
+      "type": "string",
+      "description": "Reference to Employee record after hiring"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "requisition_id",
+    "first_name",
+    "last_name",
+    "email",
+    "phone"
+  ]
+}

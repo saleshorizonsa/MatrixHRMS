@@ -1,0 +1,62 @@
+{
+  "name": "ProfileChangeRequest",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "request_type": {
+      "type": "string",
+      "enum": [
+        "contact_info",
+        "emergency_contact",
+        "bank_details",
+        "address",
+        "personal_info"
+      ],
+      "default": "contact_info",
+      "description": "Type of profile change"
+    },
+    "current_data": {
+      "type": "object",
+      "description": "Current field values",
+      "additionalProperties": true
+    },
+    "requested_data": {
+      "type": "object",
+      "description": "Requested new field values",
+      "additionalProperties": true
+    },
+    "reason": {
+      "type": "string",
+      "description": "Reason for change request"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "description": "Manager who reviewed"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_notes": {
+      "type": "string",
+      "description": "Manager's review comments"
+    }
+  },
+  "required": [
+    "employee_id",
+    "request_type",
+    "requested_data"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "ESSRequest",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "request_type": {
+      "type": "string",
+      "enum": [
+        "payslip",
+        "salary_certificate",
+        "employment_letter",
+        "info_update",
+        "document_access",
+        "other"
+      ],
+      "description": "Type of ESS request"
+    },
+    "request_details": {
+      "type": "string",
+      "description": "Details of the request"
+    },
+    "month": {
+      "type": "string",
+      "description": "Month for payslip requests (YYYY-MM)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "completed"
+      ],
+      "default": "pending"
+    },
+    "processed_by": {
+      "type": "string"
+    },
+    "processed_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "response_notes": {
+      "type": "string"
+    },
+    "document_url": {
+      "type": "string",
+      "description": "Generated document URL"
+    }
+  },
+  "required": [
+    "employee_id",
+    "request_type"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "name": "AppSettings",
+  "type": "object",
+  "properties": {
+    "setting_name": {
+      "type": "string",
+      "description": "Name of the setting (e.g., 'loan_settings', 'global_config')",
+      "default": "global_config"
+    },
+    "loan_eosb_percentage": {
+      "type": "number",
+      "description": "Percentage of EOSB amount that can be borrowed as a loan (0-100)",
+      "default": 80
+    },
+    "loan_min_years_service": {
+      "type": "number",
+      "description": "Minimum years of service required for loan eligibility",
+      "default": 5
+    },
+    "loan_max_installments": {
+      "type": "number",
+      "description": "Maximum number of installments for loan repayment",
+      "default": 24
+    },
+    "leave_carry_forward_max_days": {
+      "type": "number",
+      "description": "Maximum leave days that can be carried forward to next year",
+      "default": 5
+    },
+    "overtime_rate_multiplier": {
+      "type": "number",
+      "description": "Overtime rate multiplier (e.g., 1.5 for 150%)",
+      "default": 1.5
+    },
+    "probation_period_days": {
+      "type": "number",
+      "description": "Standard probation period in days",
+      "default": 90
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes or configuration details"
+    },
+    "gosi_tiers": {
+      "type": "array",
+      "description": "GOSI contribution rates per salary tier. Applied in order \u2014 first matching tier is used.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tier_name": {
+            "type": "string",
+            "description": "Label for this tier (e.g., 'Standard', 'High Earner')"
+          },
+          "min_salary": {
+            "type": "number",
+            "description": "Minimum monthly GOSI salary basis for this tier"
+          },
+          "max_salary": {
+            "type": "number",
+            "description": "Maximum monthly GOSI salary basis for this tier (leave 0 for no upper limit)"
+          },
+          "saudi_employee_rate": {
+            "type": "number",
+            "description": "Saudi employee contribution rate (e.g., 0.10 for 10%)",
+            "default": 0.1
+          },
+          "saudi_employer_rate": {
+            "type": "number",
+            "description": "Saudi employer contribution rate (e.g., 0.12 for 12%)",
+            "default": 0.12
+          },
+          "non_saudi_employer_rate": {
+            "type": "number",
+            "description": "Non-Saudi employer occupational hazards rate (e.g., 0.02 for 2%)",
+            "default": 0.02
+          }
+        },
+        "required": [
+          "tier_name",
+          "min_salary",
+          "saudi_employee_rate",
+          "saudi_employer_rate",
+          "non_saudi_employer_rate"
+        ]
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "setting_name"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "name": "TicketAllowance",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee making the claim"
+    },
+    "dependent_id": {
+      "type": "string",
+      "description": "Optional reference to Dependent if claim is for a dependent"
+    },
+    "claim_for": {
+      "type": "string",
+      "enum": [
+        "employee",
+        "dependent"
+      ],
+      "description": "Indicates if the claim is for the employee or a dependent"
+    },
+    "dependent_name": {
+      "type": "string",
+      "description": "Name of the dependent (for display purposes)"
+    },
+    "travel_destination": {
+      "type": "string",
+      "description": "Destination of the travel (e.g., JED - IND - JED)"
+    },
+    "travel_date_start": {
+      "type": "string",
+      "format": "date",
+      "description": "Start date of the travel period"
+    },
+    "travel_date_end": {
+      "type": "string",
+      "format": "date",
+      "description": "End date of the travel period"
+    },
+    "ticket_amount": {
+      "type": "number",
+      "description": "Amount of the ticket claim in SAR"
+    },
+    "currency": {
+      "type": "string",
+      "default": "SAR",
+      "description": "Currency of the claim"
+    },
+    "attachment_url": {
+      "type": "string",
+      "description": "URL to the ticket/receipt attachment"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "paid"
+      ],
+      "default": "pending",
+      "description": "Current status of the claim"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes from employee"
+    },
+    "admin_notes": {
+      "type": "string",
+      "description": "Notes from HR/Admin"
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "Email of the user who approved the claim"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when the claim was approved"
+    },
+    "rejection_reason": {
+      "type": "string",
+      "description": "Reason for rejection if status is 'rejected'"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when the claim was paid"
+    }
+  },
+  "required": [
+    "employee_id",
+    "claim_for",
+    "travel_destination",
+    "travel_date_start",
+    "travel_date_end",
+    "ticket_amount"
+  ]
+}

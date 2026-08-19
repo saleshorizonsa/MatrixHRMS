@@ -1,0 +1,143 @@
+{
+  "name": "LeaveRequest",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "leave_type": {
+      "type": "string",
+      "enum": [
+        "annual",
+        "sick",
+        "maternity",
+        "paternity",
+        "unpaid",
+        "hajj",
+        "marriage",
+        "bereavement",
+        "emergency"
+      ],
+      "description": "Type of leave as per Saudi labor law"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "total_days": {
+      "type": "number"
+    },
+    "deduct_from_year": {
+      "type": "string",
+      "description": "Specific year to deduct from, or 'auto' for oldest first"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "cancelled",
+        "reversed"
+      ],
+      "default": "pending"
+    },
+    "manager_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "Manager approval status"
+    },
+    "manager_approved_by": {
+      "type": "string",
+      "description": "Manager who approved/rejected"
+    },
+    "manager_approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "manager_comments": {
+      "type": "string",
+      "description": "Manager's comments on the request"
+    },
+    "hr_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "HR approval status"
+    },
+    "hr_approved_by": {
+      "type": "string",
+      "description": "HR user who approved/rejected"
+    },
+    "hr_approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "hr_comments": {
+      "type": "string",
+      "description": "HR comments on the request"
+    },
+    "current_approver_role": {
+      "type": "string",
+      "enum": [
+        "manager",
+        "hr",
+        "completed"
+      ],
+      "default": "manager",
+      "description": "Current stage in approval workflow"
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "Reference to approver Employee (deprecated, use specific approvers)"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "attachment_url": {
+      "type": "string",
+      "description": "Medical certificate or supporting documents"
+    },
+    "reversed_by": {
+      "type": "string",
+      "description": "HR user who reversed the approved leave"
+    },
+    "reversal_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the leave was reversed"
+    },
+    "reversal_reason": {
+      "type": "string",
+      "description": "Reason for reversing the approved leave"
+    }
+  },
+  "required": [
+    "employee_id",
+    "leave_type",
+    "start_date",
+    "end_date",
+    "total_days"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "ProjectMilestone",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Reference to Project"
+    },
+    "milestone_name": {
+      "type": "string",
+      "description": "Milestone name"
+    },
+    "description": {
+      "type": "string"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "completed_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "completed",
+        "missed"
+      ],
+      "default": "pending"
+    },
+    "deliverables": {
+      "type": "string",
+      "description": "Expected deliverables"
+    },
+    "order": {
+      "type": "number",
+      "description": "Display order",
+      "default": 0
+    }
+  },
+  "required": [
+    "project_id",
+    "milestone_name",
+    "due_date"
+  ]
+}

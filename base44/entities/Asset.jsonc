@@ -1,0 +1,142 @@
+{
+  "name": "Asset",
+  "type": "object",
+  "properties": {
+    "asset_code": {
+      "type": "string",
+      "description": "Unique asset identifier"
+    },
+    "asset_name": {
+      "type": "string",
+      "description": "Name of the asset"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "computer",
+        "laptop",
+        "phone",
+        "tablet",
+        "monitor",
+        "printer",
+        "furniture",
+        "vehicle",
+        "equipment",
+        "software",
+        "other"
+      ],
+      "default": "equipment"
+    },
+    "description": {
+      "type": "string",
+      "description": "Asset description"
+    },
+    "manufacturer": {
+      "type": "string",
+      "description": "Manufacturer/brand"
+    },
+    "model": {
+      "type": "string",
+      "description": "Model number or name"
+    },
+    "serial_number": {
+      "type": "string",
+      "description": "Serial number"
+    },
+    "purchase_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "purchase_cost": {
+      "type": "number",
+      "description": "Purchase cost in SAR",
+      "default": 0
+    },
+    "current_value": {
+      "type": "number",
+      "description": "Current estimated value in SAR",
+      "default": 0
+    },
+    "warranty_expiry": {
+      "type": "string",
+      "format": "date",
+      "description": "Warranty expiration date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "assigned",
+        "in_maintenance",
+        "retired",
+        "lost",
+        "damaged"
+      ],
+      "default": "available"
+    },
+    "condition": {
+      "type": "string",
+      "enum": [
+        "excellent",
+        "good",
+        "fair",
+        "poor"
+      ],
+      "default": "good"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Employee ID if assigned"
+    },
+    "assignment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "location": {
+      "type": "string",
+      "description": "Physical location (office, floor, room)"
+    },
+    "department": {
+      "type": "string",
+      "description": "Department owning the asset"
+    },
+    "supplier": {
+      "type": "string",
+      "description": "Supplier/vendor name"
+    },
+    "invoice_number": {
+      "type": "string"
+    },
+    "maintenance_schedule": {
+      "type": "string",
+      "enum": [
+        "none",
+        "monthly",
+        "quarterly",
+        "semi_annual",
+        "annual"
+      ],
+      "default": "none"
+    },
+    "last_maintenance_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "next_maintenance_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Asset photo"
+    }
+  },
+  "required": [
+    "asset_code",
+    "asset_name",
+    "category"
+  ]
+}

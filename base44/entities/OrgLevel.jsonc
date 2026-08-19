@@ -1,0 +1,38 @@
+{
+  "name": "OrgLevel",
+  "type": "object",
+  "properties": {
+    "level_number": {
+      "type": "number",
+      "description": "Numeric level (1=highest, 7+=lower)"
+    },
+    "name_en": {
+      "type": "string",
+      "description": "Level name in English"
+    },
+    "name_ar": {
+      "type": "string",
+      "description": "Level name in Arabic"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of this level"
+    },
+    "color": {
+      "type": "string",
+      "description": "Color code for display"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "level_number",
+    "name_en"
+  ]
+}

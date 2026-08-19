@@ -1,0 +1,91 @@
+{
+  "name": "OnboardingDocument",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "task_id": {
+      "type": "string",
+      "description": "Reference to OnboardingTask if applicable"
+    },
+    "document_name": {
+      "type": "string",
+      "description": "Name of the document"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "id_proof",
+        "educational_certificate",
+        "experience_letter",
+        "contract",
+        "nda",
+        "policy_acknowledgment",
+        "bank_details",
+        "emergency_contact",
+        "medical_certificate",
+        "other"
+      ],
+      "default": "other"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "Uploaded document URL"
+    },
+    "uploaded_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "requires_signature": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_signed": {
+      "type": "boolean",
+      "default": false
+    },
+    "signature_data": {
+      "type": "string",
+      "description": "E-signature data (base64 or URL)"
+    },
+    "signed_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "signed_by": {
+      "type": "string",
+      "description": "Employee who signed"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "submitted",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "description": "HR user who reviewed"
+    },
+    "reviewed_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "document_name",
+    "document_type"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "user",
+        "hr_leave",
+        "hr_loan",
+        "hr_letter",
+        "hr_travel",
+        "hr_expense",
+        "finance_user"
+      ],
+      "default": "user",
+      "description": "User role \u2014 controls access to HR Request types and module-level permissions"
+    }
+  },
+  "required": []
+}

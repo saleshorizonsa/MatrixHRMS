@@ -1,0 +1,94 @@
+{
+  "name": "AttendanceAdjustmentRequest",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "attendance_id": {
+      "type": "string",
+      "description": "Reference to Attendance record to be adjusted (optional for new absence record)"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the attendance to adjust"
+    },
+    "original_clock_in": {
+      "type": "string",
+      "description": "Original clock in time"
+    },
+    "original_clock_out": {
+      "type": "string",
+      "description": "Original clock out time"
+    },
+    "original_status": {
+      "type": "string",
+      "description": "Original attendance status"
+    },
+    "original_overtime_hours": {
+      "type": "number",
+      "description": "Original overtime hours on the attendance record",
+      "default": 0
+    },
+    "requested_clock_in": {
+      "type": "string",
+      "description": "Requested new clock in time (HH:MM:SS)"
+    },
+    "requested_clock_out": {
+      "type": "string",
+      "description": "Requested new clock out time (HH:MM:SS)"
+    },
+    "requested_status": {
+      "type": "string",
+      "enum": [
+        "present",
+        "absent",
+        "late",
+        "half_day",
+        "on_leave",
+        "forgot_punch_out"
+      ],
+      "description": "Requested new status"
+    },
+    "requested_overtime_hours": {
+      "type": "number",
+      "description": "Requested overtime hours to manually set on the attendance record",
+      "default": 0
+    },
+    "reason": {
+      "type": "string",
+      "description": "Reason for the adjustment request"
+    },
+    "submitted_by": {
+      "type": "string",
+      "description": "Email of the coordinator who submitted this request"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "description": "Email of the manager who approved/rejected"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_comments": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "date",
+    "reason"
+  ]
+}

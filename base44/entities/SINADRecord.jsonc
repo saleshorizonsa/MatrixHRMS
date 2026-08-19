@@ -1,0 +1,112 @@
+{
+  "name": "SINADRecord",
+  "type": "object",
+  "properties": {
+    "company_id": {
+      "type": "string",
+      "description": "Reference to Company"
+    },
+    "submission_month": {
+      "type": "string",
+      "description": "Wage file month (YYYY-MM)"
+    },
+    "submission_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "total_employees": {
+      "type": "number",
+      "description": "Number of employees in submission"
+    },
+    "total_wages": {
+      "type": "number",
+      "description": "Total wages submitted (SAR)"
+    },
+    "file_reference": {
+      "type": "string",
+      "description": "SINAD file reference number"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "Generated wage file URL"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "generated",
+        "submitted",
+        "approved",
+        "rejected",
+        "paid"
+      ],
+      "default": "draft"
+    },
+    "submission_type": {
+      "type": "string",
+      "enum": [
+        "regular",
+        "amendment",
+        "correction"
+      ],
+      "default": "regular"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Actual payment date to employees"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "SINAD submission deadline"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "bank_name": {
+      "type": "string",
+      "description": "Bank used for wage transfer"
+    },
+    "bank_reference": {
+      "type": "string",
+      "description": "Bank transaction reference"
+    },
+    "compliance_score": {
+      "type": "number",
+      "description": "SINAD compliance score (0-100)",
+      "default": 0
+    },
+    "validation_errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of validation errors before submission"
+    },
+    "auto_submit_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable automatic submission when ready"
+    },
+    "saudi_employees_count": {
+      "type": "number",
+      "default": 0
+    },
+    "non_saudi_employees_count": {
+      "type": "number",
+      "default": 0
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "company_id",
+    "submission_month"
+  ]
+}

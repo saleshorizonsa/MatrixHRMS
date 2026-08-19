@@ -1,0 +1,66 @@
+{
+  "name": "MaintenanceRecord",
+  "type": "object",
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "description": "Reference to Asset"
+    },
+    "maintenance_type": {
+      "type": "string",
+      "enum": [
+        "preventive",
+        "corrective",
+        "inspection",
+        "upgrade",
+        "repair"
+      ],
+      "default": "preventive"
+    },
+    "maintenance_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "description": {
+      "type": "string",
+      "description": "Maintenance description"
+    },
+    "performed_by": {
+      "type": "string",
+      "description": "Technician or company name"
+    },
+    "cost": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "in_progress",
+        "completed",
+        "cancelled"
+      ],
+      "default": "scheduled"
+    },
+    "next_maintenance_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "parts_replaced": {
+      "type": "string",
+      "description": "List of parts replaced"
+    },
+    "invoice_number": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "asset_id",
+    "maintenance_type",
+    "maintenance_date"
+  ]
+}

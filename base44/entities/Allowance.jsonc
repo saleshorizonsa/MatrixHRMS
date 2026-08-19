@@ -1,0 +1,65 @@
+{
+  "name": "Allowance",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "payroll_month": {
+      "type": "string",
+      "description": "Payroll month (YYYY-MM)"
+    },
+    "allowance_type": {
+      "type": "string",
+      "enum": [
+        "overtime",
+        "bonus",
+        "commission",
+        "incentive",
+        "special",
+        "meal",
+        "travel",
+        "project_allowance",
+        "other"
+      ]
+    },
+    "amount": {
+      "type": "number"
+    },
+    "description": {
+      "type": "string"
+    },
+    "is_taxable": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_gosi_applicable": {
+      "type": "boolean",
+      "default": false
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "paid"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "employee_id",
+    "payroll_month",
+    "allowance_type",
+    "amount"
+  ]
+}

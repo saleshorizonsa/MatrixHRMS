@@ -1,0 +1,64 @@
+{
+  "name": "Deduction",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "payroll_month": {
+      "type": "string",
+      "description": "Payroll month (YYYY-MM)"
+    },
+    "deduction_type": {
+      "type": "string",
+      "enum": [
+        "gosi",
+        "loan",
+        "advance",
+        "absence",
+        "late",
+        "penalty",
+        "insurance",
+        "other"
+      ]
+    },
+    "amount": {
+      "type": "number"
+    },
+    "description": {
+      "type": "string"
+    },
+    "installment_number": {
+      "type": "number",
+      "description": "For loans/advances"
+    },
+    "total_installments": {
+      "type": "number",
+      "description": "Total installments for loans/advances"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "deducted"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "employee_id",
+    "payroll_month",
+    "deduction_type",
+    "amount"
+  ]
+}

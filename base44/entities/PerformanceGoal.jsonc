@@ -1,0 +1,108 @@
+{
+  "name": "PerformanceGoal",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "title": {
+      "type": "string",
+      "description": "Goal title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed goal description"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "individual",
+        "team",
+        "organizational",
+        "development"
+      ],
+      "default": "individual"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium"
+    },
+    "target_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Goal completion target date"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "in_progress",
+        "completed",
+        "cancelled",
+        "overdue"
+      ],
+      "default": "not_started"
+    },
+    "progress": {
+      "type": "number",
+      "description": "Progress percentage (0-100)",
+      "default": 0
+    },
+    "measurement_criteria": {
+      "type": "string",
+      "description": "How success will be measured"
+    },
+    "kpi_target": {
+      "type": "number",
+      "description": "KPI target value"
+    },
+    "kpi_current": {
+      "type": "number",
+      "description": "Current KPI value",
+      "default": 0
+    },
+    "kpi_unit": {
+      "type": "string",
+      "description": "Unit of measurement for KPI"
+    },
+    "weight": {
+      "type": "number",
+      "description": "Goal weight/importance (percentage of total performance)",
+      "default": 0
+    },
+    "set_by": {
+      "type": "string",
+      "description": "Manager/HR who set the goal"
+    },
+    "review_period": {
+      "type": "string",
+      "description": "Review period (Q1, Q2, Annual, etc.)"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "completion_notes": {
+      "type": "string"
+    },
+    "completed_date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "employee_id",
+    "title",
+    "target_date"
+  ]
+}

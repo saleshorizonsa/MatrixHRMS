@@ -1,0 +1,147 @@
+{
+  "name": "LoanRequest",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee who is requesting the loan"
+    },
+    "loan_type": {
+      "type": "string",
+      "enum": [
+        "personal_loan",
+        "salary_advance",
+        "housing_loan",
+        "car_loan",
+        "emergency_loan"
+      ],
+      "description": "Type of loan being requested"
+    },
+    "amount_requested": {
+      "type": "number",
+      "description": "Amount of loan requested in SAR"
+    },
+    "eligible_amount": {
+      "type": "number",
+      "description": "Maximum eligible loan amount based on EOSB calculation"
+    },
+    "purpose": {
+      "type": "string",
+      "description": "Reason for the loan request"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "disbursed",
+        "paid_off",
+        "cancelled",
+        "pending_closure"
+      ],
+      "default": "pending",
+      "description": "Current status of the loan request"
+    },
+    "repayment_period_months": {
+      "type": "number",
+      "description": "Proposed repayment period in months",
+      "default": 12
+    },
+    "monthly_deduction": {
+      "type": "number",
+      "description": "Monthly deduction amount from salary"
+    },
+    "approved_amount": {
+      "type": "number",
+      "description": "Approved loan amount (can be different from requested)"
+    },
+    "interest_rate": {
+      "type": "number",
+      "description": "Annual interest rate (e.g., 0 for interest-free, 0.05 for 5%)",
+      "default": 0
+    },
+    "disbursement_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when loan was disbursed"
+    },
+    "repayment_start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when loan repayment starts"
+    },
+    "expected_completion_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Expected date of full repayment"
+    },
+    "current_balance": {
+      "type": "number",
+      "description": "Current outstanding balance of the loan",
+      "default": 0
+    },
+    "total_paid": {
+      "type": "number",
+      "description": "Total amount paid so far",
+      "default": 0
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes from HR or employee"
+    },
+    "attachment_url": {
+      "type": "string",
+      "description": "URL to any supporting documents"
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "User ID of the approver"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of loan approval"
+    },
+    "rejection_reason": {
+      "type": "string",
+      "description": "Reason for rejection if applicable"
+    },
+    "created_for": {
+      "type": "string",
+      "description": "ID of HR user who created this request on behalf of employee"
+    },
+    "closure_requested_by": {
+      "type": "string",
+      "description": "Email of finance user who requested loan closure"
+    },
+    "closure_request_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when closure was requested"
+    },
+    "closure_reason": {
+      "type": "string",
+      "description": "Reason for closing the loan"
+    },
+    "closure_approved_by": {
+      "type": "string",
+      "description": "Email of HR Manager or Finance Dept who approved/rejected closure"
+    },
+    "closure_approval_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of closure approval/rejection"
+    },
+    "closure_comments": {
+      "type": "string",
+      "description": "Comments from closure approver"
+    }
+  },
+  "required": [
+    "employee_id",
+    "amount_requested",
+    "purpose",
+    "repayment_period_months"
+  ]
+}

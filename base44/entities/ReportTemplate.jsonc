@@ -1,0 +1,86 @@
+{
+  "name": "ReportTemplate",
+  "type": "object",
+  "properties": {
+    "report_name": {
+      "type": "string",
+      "description": "User-friendly name for the report"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of what this report contains"
+    },
+    "module": {
+      "type": "string",
+      "enum": [
+        "employees",
+        "payroll",
+        "attendance",
+        "leave",
+        "performance",
+        "training",
+        "assets",
+        "recruitment"
+      ],
+      "description": "Primary data source for the report"
+    },
+    "selected_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Fields to include in the report"
+    },
+    "filters": {
+      "type": "string",
+      "description": "JSON string of filter criteria"
+    },
+    "sort_field": {
+      "type": "string",
+      "description": "Field to sort by"
+    },
+    "sort_direction": {
+      "type": "string",
+      "enum": [
+        "asc",
+        "desc"
+      ],
+      "default": "asc"
+    },
+    "default_format": {
+      "type": "string",
+      "enum": [
+        "csv",
+        "pdf",
+        "excel"
+      ],
+      "default": "csv"
+    },
+    "is_public": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this template is available to all users"
+    },
+    "schedule": {
+      "type": "string",
+      "enum": [
+        "none",
+        "daily",
+        "weekly",
+        "monthly"
+      ],
+      "default": "none",
+      "description": "Automated report generation schedule"
+    },
+    "last_run": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last time this report was generated"
+    }
+  },
+  "required": [
+    "report_name",
+    "module",
+    "selected_fields"
+  ]
+}

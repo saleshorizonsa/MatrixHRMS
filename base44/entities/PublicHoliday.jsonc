@@ -1,0 +1,67 @@
+{
+  "name": "PublicHoliday",
+  "type": "object",
+  "properties": {
+    "holiday_name": {
+      "type": "string",
+      "description": "Name of the holiday"
+    },
+    "holiday_name_ar": {
+      "type": "string",
+      "description": "Arabic name of the holiday"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Holiday date"
+    },
+    "year": {
+      "type": "number",
+      "description": "Year of the holiday"
+    },
+    "holiday_type": {
+      "type": "string",
+      "enum": [
+        "national",
+        "islamic",
+        "other"
+      ],
+      "default": "national",
+      "description": "Type of holiday"
+    },
+    "is_recurring": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether holiday recurs annually (fixed date)"
+    },
+    "is_islamic_calendar": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether holiday follows Islamic (Hijri) calendar"
+    },
+    "duration_days": {
+      "type": "number",
+      "default": 1,
+      "description": "Number of days for this holiday"
+    },
+    "is_paid": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether employees are paid for this holiday"
+    },
+    "description": {
+      "type": "string",
+      "description": "Holiday description"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this holiday is active"
+    }
+  },
+  "required": [
+    "holiday_name",
+    "date",
+    "year"
+  ]
+}

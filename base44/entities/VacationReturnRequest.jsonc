@@ -1,0 +1,81 @@
+{
+  "name": "VacationReturnRequest",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "leave_request_id": {
+      "type": "string",
+      "description": "Reference to the original LeaveRequest"
+    },
+    "leave_type": {
+      "type": "string",
+      "description": "Type of leave being returned from (copied from LeaveRequest)"
+    },
+    "original_start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Original leave start date"
+    },
+    "original_end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Original scheduled leave end date"
+    },
+    "actual_return_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the employee actually returned from vacation"
+    },
+    "days_taken": {
+      "type": "number",
+      "description": "Number of leave days actually taken (calculated)"
+    },
+    "days_saved": {
+      "type": "number",
+      "default": 0,
+      "description": "Days saved by returning early (original total_days - days_taken)"
+    },
+    "comments": {
+      "type": "string",
+      "description": "Employee comments about the return"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "Approval status of the return request"
+    },
+    "submitted_by": {
+      "type": "string",
+      "description": "Email of the employee who submitted the return request"
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "Email of HR user who approved/rejected the return"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "approval_comments": {
+      "type": "string",
+      "description": "Comments from approver"
+    },
+    "rejection_reason": {
+      "type": "string",
+      "description": "Reason if the return request was rejected"
+    }
+  },
+  "required": [
+    "employee_id",
+    "leave_request_id",
+    "actual_return_date"
+  ]
+}

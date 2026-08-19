@@ -1,0 +1,116 @@
+{
+  "name": "GOSIReport",
+  "type": "object",
+  "properties": {
+    "report_month": {
+      "type": "string",
+      "description": "Report month in YYYY-MM format"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "Reference to Company"
+    },
+    "report_type": {
+      "type": "string",
+      "enum": [
+        "monthly_contribution",
+        "wage_certificate",
+        "subscriber_additions",
+        "subscriber_deletions",
+        "annual_report"
+      ],
+      "default": "monthly_contribution"
+    },
+    "total_employees": {
+      "type": "number",
+      "description": "Total number of employees in report"
+    },
+    "saudi_employees": {
+      "type": "number",
+      "description": "Number of Saudi employees"
+    },
+    "non_saudi_employees": {
+      "type": "number",
+      "description": "Number of non-Saudi employees"
+    },
+    "total_wages": {
+      "type": "number",
+      "description": "Total wages subject to GOSI"
+    },
+    "total_employee_contribution": {
+      "type": "number",
+      "description": "Total employee contributions"
+    },
+    "total_employer_contribution": {
+      "type": "number",
+      "description": "Total employer contributions"
+    },
+    "total_contribution": {
+      "type": "number",
+      "description": "Total GOSI contribution"
+    },
+    "occupational_hazards": {
+      "type": "number",
+      "description": "Occupational hazards contribution (2%)"
+    },
+    "saned_contribution": {
+      "type": "number",
+      "description": "SANED unemployment insurance"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "generated",
+        "submitted",
+        "approved",
+        "rejected"
+      ],
+      "default": "draft"
+    },
+    "submission_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "submission_reference": {
+      "type": "string",
+      "description": "GOSI portal reference number"
+    },
+    "report_file_url": {
+      "type": "string",
+      "description": "Generated report file"
+    },
+    "uploaded_file_url": {
+      "type": "string",
+      "description": "Uploaded acknowledgment file"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "GOSI submission deadline"
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "paid",
+        "overdue"
+      ],
+      "default": "pending"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "payment_reference": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_month",
+    "report_type"
+  ]
+}

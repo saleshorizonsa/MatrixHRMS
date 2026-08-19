@@ -1,0 +1,70 @@
+{
+  "name": "AssetAssignment",
+  "type": "object",
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "description": "Reference to Asset"
+    },
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "assigned_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "expected_return_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "actual_return_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "returned",
+        "overdue"
+      ],
+      "default": "active"
+    },
+    "condition_at_assignment": {
+      "type": "string",
+      "enum": [
+        "excellent",
+        "good",
+        "fair",
+        "poor"
+      ],
+      "default": "good"
+    },
+    "condition_at_return": {
+      "type": "string",
+      "enum": [
+        "excellent",
+        "good",
+        "fair",
+        "poor"
+      ]
+    },
+    "assigned_by": {
+      "type": "string",
+      "description": "User who assigned the asset"
+    },
+    "purpose": {
+      "type": "string",
+      "description": "Purpose of assignment"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "asset_id",
+    "employee_id",
+    "assigned_date"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "name": "BenefitEnrollment",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "benefit_id": {
+      "type": "string",
+      "description": "Reference to Benefit"
+    },
+    "enrollment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "effective_date": {
+      "type": "string",
+      "format": "date",
+      "description": "When benefit coverage starts"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "When benefit coverage ends"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "active",
+        "suspended",
+        "cancelled",
+        "expired"
+      ],
+      "default": "pending"
+    },
+    "employee_contribution": {
+      "type": "number",
+      "description": "Employee's monthly contribution",
+      "default": 0
+    },
+    "employer_contribution": {
+      "type": "number",
+      "description": "Employer's monthly contribution",
+      "default": 0
+    },
+    "dependents_covered": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Array of dependent IDs covered"
+    },
+    "policy_number": {
+      "type": "string",
+      "description": "Insurance policy number if applicable"
+    },
+    "card_number": {
+      "type": "string",
+      "description": "Insurance card number"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "cancellation_reason": {
+      "type": "string"
+    },
+    "cancelled_date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "employee_id",
+    "benefit_id",
+    "enrollment_date"
+  ]
+}

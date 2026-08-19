@@ -1,0 +1,103 @@
+{
+  "name": "OffboardingProcess",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee being offboarded"
+    },
+    "resignation_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date employee submitted resignation"
+    },
+    "last_working_day": {
+      "type": "string",
+      "format": "date",
+      "description": "Employee's last working day"
+    },
+    "effective_termination_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Official termination date"
+    },
+    "termination_type": {
+      "type": "string",
+      "enum": [
+        "resignation",
+        "retirement",
+        "termination",
+        "contract_end",
+        "mutual_agreement"
+      ],
+      "description": "Type of employment termination"
+    },
+    "termination_reason": {
+      "type": "string",
+      "description": "Reason for leaving"
+    },
+    "notice_period_days": {
+      "type": "number",
+      "default": 30,
+      "description": "Notice period in days"
+    },
+    "initiated_by": {
+      "type": "string",
+      "description": "User who initiated the offboarding"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "initiated",
+        "in_progress",
+        "pending_clearance",
+        "completed",
+        "cancelled"
+      ],
+      "default": "initiated"
+    },
+    "exit_interview_completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "exit_interview_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "exit_interview_notes": {
+      "type": "string"
+    },
+    "final_settlement_amount": {
+      "type": "number",
+      "description": "Final settlement including EOSB"
+    },
+    "final_settlement_paid": {
+      "type": "boolean",
+      "default": false
+    },
+    "final_settlement_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "rehire_eligible": {
+      "type": "boolean",
+      "default": true
+    },
+    "clearance_completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "clearance_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "last_working_day",
+    "termination_type"
+  ]
+}

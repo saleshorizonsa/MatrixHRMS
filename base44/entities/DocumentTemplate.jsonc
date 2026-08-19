@@ -1,0 +1,66 @@
+{
+  "name": "DocumentTemplate",
+  "type": "object",
+  "properties": {
+    "template_name": {
+      "type": "string",
+      "description": "Name of the template"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "offer_letter",
+        "employment_contract",
+        "termination_letter",
+        "promotion_letter",
+        "salary_revision",
+        "experience_certificate",
+        "warning_letter",
+        "policy_update"
+      ],
+      "description": "Type of HR document"
+    },
+    "content": {
+      "type": "string",
+      "description": "Template content with placeholders like {{employee.first_name}}"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of when to use this template"
+    },
+    "required_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of required data fields for this template"
+    },
+    "compliance_notes": {
+      "type": "string",
+      "description": "Legal compliance notes and requirements"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "ar",
+        "both"
+      ],
+      "default": "en"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "draft",
+        "archived"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "template_name",
+    "document_type",
+    "content"
+  ]
+}

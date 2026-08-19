@@ -1,0 +1,54 @@
+{
+  "name": "ChangeLog",
+  "type": "object",
+  "properties": {
+    "entity_name": {
+      "type": "string",
+      "description": "Name of the entity that was changed (e.g., Employee, Budget)"
+    },
+    "entity_id": {
+      "type": "string",
+      "description": "ID of the record that was changed"
+    },
+    "change_type": {
+      "type": "string",
+      "enum": [
+        "create",
+        "update",
+        "delete"
+      ],
+      "description": "Type of change performed"
+    },
+    "changed_by_email": {
+      "type": "string",
+      "description": "Email of the user who made the change"
+    },
+    "changed_by_name": {
+      "type": "string",
+      "description": "Name of the user who made the change"
+    },
+    "old_values": {
+      "type": "string",
+      "description": "JSON string of previous values"
+    },
+    "new_values": {
+      "type": "string",
+      "description": "JSON string of new values"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Human-readable summary of the change"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional context or notes"
+    }
+  },
+  "required": [
+    "entity_name",
+    "entity_id",
+    "change_type",
+    "changed_by_email",
+    "summary"
+  ]
+}

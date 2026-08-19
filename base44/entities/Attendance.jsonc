@@ -1,0 +1,99 @@
+{
+  "name": "Attendance",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "shift_id": {
+      "type": "string",
+      "description": "Reference to Shift"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "clock_in": {
+      "type": "string",
+      "description": "Clock in time (HH:MM:SS)"
+    },
+    "clock_out": {
+      "type": "string",
+      "description": "Clock out time (HH:MM:SS)"
+    },
+    "break_start": {
+      "type": "string",
+      "description": "Break start time"
+    },
+    "break_end": {
+      "type": "string",
+      "description": "Break end time"
+    },
+    "actual_break_duration": {
+      "type": "number",
+      "description": "Actual break taken in minutes"
+    },
+    "scheduled_hours": {
+      "type": "number",
+      "description": "Expected working hours"
+    },
+    "actual_hours": {
+      "type": "number",
+      "description": "Actual hours worked"
+    },
+    "overtime_hours": {
+      "type": "number",
+      "default": 0
+    },
+    "late_by": {
+      "type": "number",
+      "description": "Late arrival in minutes",
+      "default": 0
+    },
+    "early_departure": {
+      "type": "number",
+      "description": "Early departure in minutes",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "present",
+        "absent",
+        "late",
+        "half_day",
+        "on_leave",
+        "weekend",
+        "holiday",
+        "forgot_punch_out"
+      ],
+      "default": "present"
+    },
+    "location_in": {
+      "type": "string",
+      "description": "Clock in location"
+    },
+    "location_out": {
+      "type": "string",
+      "description": "Clock out location"
+    },
+    "ip_address": {
+      "type": "string"
+    },
+    "is_approved": {
+      "type": "boolean",
+      "default": false
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "date"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "name": "CancellationRequest",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "original_request_id": {
+      "type": "string",
+      "description": "ID of the original request to be cancelled"
+    },
+    "original_request_entity_name": {
+      "type": "string",
+      "enum": [
+        "LeaveRequest",
+        "LoanRequest",
+        "TravelRequest",
+        "ExpenseClaim",
+        "ProfileChangeRequest"
+      ],
+      "description": "Entity name of the original request"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Reason for the cancellation request (mandatory)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "Approval status of this cancellation request"
+    },
+    "submitted_by": {
+      "type": "string",
+      "description": "Email of the user who submitted the cancellation"
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "Email of the user who approved/rejected the cancellation"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "approval_comments": {
+      "type": "string",
+      "description": "Comments from approver"
+    },
+    "rejection_reason": {
+      "type": "string",
+      "description": "Reason if the cancellation request was rejected"
+    },
+    "original_request_summary": {
+      "type": "string",
+      "description": "Brief summary of the original request for display purposes"
+    }
+  },
+  "required": [
+    "employee_id",
+    "original_request_id",
+    "original_request_entity_name",
+    "reason"
+  ]
+}

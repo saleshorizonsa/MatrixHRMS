@@ -1,0 +1,127 @@
+{
+  "name": "InsuranceClaim",
+  "type": "object",
+  "properties": {
+    "insurance_id": {
+      "type": "string",
+      "description": "Reference to Insurance policy"
+    },
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee who filed the claim"
+    },
+    "claim_number": {
+      "type": "string",
+      "description": "Unique claim reference number"
+    },
+    "claim_type": {
+      "type": "string",
+      "enum": [
+        "medical_reimbursement",
+        "pharmacy",
+        "hospitalization",
+        "lab_test",
+        "dental",
+        "vision",
+        "maternity",
+        "emergency",
+        "other"
+      ],
+      "description": "Type of insurance claim"
+    },
+    "claim_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the service was rendered"
+    },
+    "provider_name": {
+      "type": "string",
+      "description": "Healthcare provider or facility"
+    },
+    "diagnosis": {
+      "type": "string",
+      "description": "Brief diagnosis or reason for visit"
+    },
+    "claimed_amount": {
+      "type": "number",
+      "description": "Amount claimed in SAR"
+    },
+    "approved_amount": {
+      "type": "number",
+      "default": 0,
+      "description": "Amount approved by insurance provider"
+    },
+    "patient_name": {
+      "type": "string",
+      "description": "Name of the patient (employee or dependent)"
+    },
+    "patient_relationship": {
+      "type": "string",
+      "enum": [
+        "self",
+        "spouse",
+        "child",
+        "parent",
+        "other"
+      ],
+      "default": "self"
+    },
+    "document_url": {
+      "type": "string",
+      "description": "Invoice/receipt document URL"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "submitted",
+        "under_review",
+        "approved",
+        "partially_approved",
+        "rejected",
+        "paid"
+      ],
+      "default": "submitted"
+    },
+    "submitted_by": {
+      "type": "string",
+      "description": "User who submitted the claim"
+    },
+    "submitted_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "description": "HR or insurance admin who reviewed"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_notes": {
+      "type": "string",
+      "description": "Notes from reviewer"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "payment_reference": {
+      "type": "string",
+      "description": "Payment transaction reference"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "insurance_id",
+    "employee_id",
+    "claim_type",
+    "claim_date",
+    "claimed_amount"
+  ]
+}

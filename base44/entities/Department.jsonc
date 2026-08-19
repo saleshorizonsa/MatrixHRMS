@@ -1,0 +1,63 @@
+{
+  "name": "Department",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Department name"
+    },
+    "code": {
+      "type": "string",
+      "description": "Unique department code"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "Reference to Company entity (null for shared services)"
+    },
+    "is_shared_service": {
+      "type": "boolean",
+      "default": false,
+      "description": "Indicates if this department serves all companies (e.g., IT, HR)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Department description"
+    },
+    "manager_id": {
+      "type": "string",
+      "description": "Reference to Employee who manages this department"
+    },
+    "parent_department_id": {
+      "type": "string",
+      "description": "Reference to parent Department"
+    },
+    "cost_center": {
+      "type": "string",
+      "description": "Cost center code"
+    },
+    "location": {
+      "type": "string",
+      "description": "Department location"
+    },
+    "budget_id": {
+      "type": "string",
+      "description": "Reference to Budget allocation"
+    },
+    "headcount_budget": {
+      "type": "number",
+      "description": "Approved headcount for the department"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active",
+      "description": "Department status"
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

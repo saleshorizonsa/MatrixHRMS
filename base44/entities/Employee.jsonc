@@ -1,0 +1,196 @@
+{
+  "name": "Employee",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Unique employee identifier"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "Reference to Company entity"
+    },
+    "first_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "first_name_ar": {
+      "type": "string",
+      "description": "First name in Arabic"
+    },
+    "last_name_ar": {
+      "type": "string",
+      "description": "Last name in Arabic"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "national_id": {
+      "type": "string",
+      "description": "National ID or Iqama Number"
+    },
+    "passport_number": {
+      "type": "string"
+    },
+    "passport_expiry": {
+      "type": "string",
+      "format": "date",
+      "description": "Passport expiry date"
+    },
+    "national_address": {
+      "type": "string",
+      "description": "Employee's national address"
+    },
+    "nationality": {
+      "type": "string",
+      "description": "Employee's nationality/country"
+    },
+    "date_of_birth": {
+      "type": "string",
+      "format": "date"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female"
+      ]
+    },
+    "marital_status": {
+      "type": "string",
+      "enum": [
+        "single",
+        "married",
+        "divorced",
+        "widowed"
+      ]
+    },
+    "gosi_eligibility": {
+      "type": "string",
+      "enum": [
+        "saudi",
+        "non_saudi"
+      ],
+      "description": "GOSI eligibility - Saudi or Non-Saudi"
+    },
+    "hire_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "position_id": {
+      "type": "string",
+      "description": "Reference to Position entity"
+    },
+    "job_title": {
+      "type": "string",
+      "description": "Job title (legacy field, use position_id instead)"
+    },
+    "department": {
+      "type": "string"
+    },
+    "cost_center": {
+      "type": "string",
+      "description": "Cost center assigned to the employee"
+    },
+    "manager_id": {
+      "type": "string",
+      "description": "Reference to manager Employee"
+    },
+    "employment_type": {
+      "type": "string",
+      "enum": [
+        "full_time",
+        "part_time",
+        "contract",
+        "temporary"
+      ]
+    },
+    "ess_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether employee has access to Employee Self-Service portal"
+    },
+    "salary": {
+      "type": "number"
+    },
+    "basic_salary": {
+      "type": "number"
+    },
+    "housing_allowance": {
+      "type": "number"
+    },
+    "transport_allowance": {
+      "type": "number"
+    },
+    "food_allowance": {
+      "type": "number",
+      "default": 0,
+      "description": "Monthly food allowance in SAR"
+    },
+    "other_allowances": {
+      "type": "number",
+      "default": 0,
+      "description": "Any other fixed monthly allowances in SAR"
+    },
+    "gosi_applicable": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether employee is subject to GOSI contributions"
+    },
+    "gosi_number": {
+      "type": "string",
+      "description": "Employee's GOSI registration number"
+    },
+    "gosi_registration_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when employee was registered with GOSI"
+    },
+    "gosi_salary_basis": {
+      "type": "number",
+      "description": "Salary amount used for GOSI calculation"
+    },
+    "bank_name": {
+      "type": "string"
+    },
+    "bank_account": {
+      "type": "string"
+    },
+    "iban": {
+      "type": "string"
+    },
+    "emergency_contact_name": {
+      "type": "string"
+    },
+    "emergency_contact_phone": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "on_leave",
+        "terminated"
+      ],
+      "default": "active"
+    },
+    "profile_picture": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "first_name",
+    "last_name",
+    "email",
+    "national_id",
+    "hire_date"
+  ]
+}

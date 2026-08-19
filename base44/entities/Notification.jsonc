@@ -1,0 +1,90 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user who should receive this notification"
+    },
+    "title": {
+      "type": "string",
+      "description": "Notification title"
+    },
+    "message": {
+      "type": "string",
+      "description": "Notification message"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "info",
+        "success",
+        "warning",
+        "error",
+        "action_required"
+      ],
+      "default": "info",
+      "description": "Type of notification"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "leave",
+        "attendance",
+        "payroll",
+        "onboarding",
+        "performance",
+        "document",
+        "travel",
+        "expense",
+        "asset",
+        "general"
+      ],
+      "default": "general"
+    },
+    "action_url": {
+      "type": "string",
+      "description": "URL to navigate when notification is clicked"
+    },
+    "related_entity_type": {
+      "type": "string",
+      "description": "Type of related entity (e.g., LeaveRequest, Employee)"
+    },
+    "related_entity_id": {
+      "type": "string",
+      "description": "ID of related entity"
+    },
+    "is_read": {
+      "type": "boolean",
+      "default": false
+    },
+    "read_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "urgent"
+      ],
+      "default": "normal"
+    },
+    "email_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether email notification was sent"
+    },
+    "email_sent_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "user_email",
+    "title",
+    "message"
+  ]
+}

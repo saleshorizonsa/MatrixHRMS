@@ -1,0 +1,176 @@
+{
+  "name": "Payroll",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "month": {
+      "type": "string",
+      "description": "Payroll month (YYYY-MM)"
+    },
+    "basic_salary": {
+      "type": "number"
+    },
+    "housing_allowance": {
+      "type": "number"
+    },
+    "transport_allowance": {
+      "type": "number"
+    },
+    "food_allowance": {
+      "type": "number",
+      "default": 0
+    },
+    "mobile_allowance": {
+      "type": "number",
+      "default": 0
+    },
+    "other_fixed_allowances": {
+      "type": "number",
+      "default": 0
+    },
+    "overtime_pay": {
+      "type": "number",
+      "default": 0
+    },
+    "bonus": {
+      "type": "number",
+      "default": 0
+    },
+    "commission": {
+      "type": "number",
+      "default": 0
+    },
+    "other_variable_allowances": {
+      "type": "number",
+      "default": 0
+    },
+    "gross_salary": {
+      "type": "number",
+      "description": "Total earnings before deductions"
+    },
+    "gosi_employee": {
+      "type": "number",
+      "description": "GOSI deduction (employee share)"
+    },
+    "gosi_employer": {
+      "type": "number",
+      "description": "GOSI contribution (employer share)"
+    },
+    "gosi_calculation_base": {
+      "type": "number",
+      "description": "Salary amount used for GOSI calculation"
+    },
+    "loan_deduction": {
+      "type": "number",
+      "default": 0
+    },
+    "loan_deduction_applied": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether loan deduction is included in net salary"
+    },
+    "raw_loan_deduction": {
+      "type": "number",
+      "default": 0,
+      "description": "Original calculated loan deduction amount before HR override"
+    },
+    "advance_deduction": {
+      "type": "number",
+      "default": 0
+    },
+    "absence_deduction": {
+      "type": "number",
+      "default": 0
+    },
+    "absence_deduction_applied": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether absence deduction is included in net salary"
+    },
+    "raw_absence_deduction": {
+      "type": "number",
+      "default": 0,
+      "description": "Original calculated absence deduction amount before HR override"
+    },
+    "other_deductions": {
+      "type": "number",
+      "default": 0
+    },
+    "total_deductions": {
+      "type": "number"
+    },
+    "net_salary": {
+      "type": "number",
+      "description": "Final amount to be paid"
+    },
+    "working_days": {
+      "type": "number",
+      "default": 30
+    },
+    "present_days": {
+      "type": "number",
+      "default": 30
+    },
+    "absent_days": {
+      "type": "number",
+      "default": 0
+    },
+    "overtime_hours": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "calculated",
+        "approved",
+        "processed",
+        "paid"
+      ],
+      "default": "draft"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "bank_transfer",
+        "cash",
+        "cheque"
+      ],
+      "default": "bank_transfer"
+    },
+    "payment_reference": {
+      "type": "string"
+    },
+    "processed_by": {
+      "type": "string"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "confirmed_by": {
+      "type": "string",
+      "description": "HR user who reviewed and confirmed this payroll record"
+    },
+    "confirmed_at": {
+      "type": "string",
+      "description": "Timestamp when HR confirmed this record"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "month",
+    "gross_salary",
+    "net_salary"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "name": "TrainingProgram",
+  "type": "object",
+  "properties": {
+    "program_name": {
+      "type": "string",
+      "description": "Name of the training program"
+    },
+    "program_code": {
+      "type": "string",
+      "description": "Unique program code"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "technical",
+        "soft_skills",
+        "leadership",
+        "compliance",
+        "safety",
+        "onboarding",
+        "certification",
+        "other"
+      ],
+      "default": "technical"
+    },
+    "description": {
+      "type": "string"
+    },
+    "objectives": {
+      "type": "string",
+      "description": "Learning objectives"
+    },
+    "duration_hours": {
+      "type": "number",
+      "description": "Total duration in hours"
+    },
+    "delivery_method": {
+      "type": "string",
+      "enum": [
+        "in_person",
+        "online",
+        "blended",
+        "self_paced"
+      ],
+      "default": "in_person"
+    },
+    "instructor": {
+      "type": "string",
+      "description": "Internal or external instructor name"
+    },
+    "instructor_employee_id": {
+      "type": "string",
+      "description": "Reference to Employee if internal instructor"
+    },
+    "external_provider": {
+      "type": "string",
+      "description": "External training provider name"
+    },
+    "cost_per_participant": {
+      "type": "number",
+      "default": 0
+    },
+    "max_participants": {
+      "type": "number"
+    },
+    "prerequisites": {
+      "type": "string",
+      "description": "Required prerequisites"
+    },
+    "target_audience": {
+      "type": "string",
+      "description": "Target departments or roles"
+    },
+    "certification_awarded": {
+      "type": "boolean",
+      "default": false
+    },
+    "certification_name": {
+      "type": "string"
+    },
+    "certification_validity_months": {
+      "type": "number",
+      "description": "Months until certification expires"
+    },
+    "is_mandatory": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "archived"
+      ],
+      "default": "active"
+    },
+    "materials_url": {
+      "type": "string",
+      "description": "Link to training materials"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "program_name",
+    "category",
+    "duration_hours"
+  ]
+}

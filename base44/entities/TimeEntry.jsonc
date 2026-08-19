@@ -1,0 +1,89 @@
+{
+  "name": "TimeEntry",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "project_id": {
+      "type": "string",
+      "description": "Reference to Project (optional)"
+    },
+    "task_id": {
+      "type": "string",
+      "description": "Reference to ProjectTask (optional)"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of work"
+    },
+    "hours": {
+      "type": "number",
+      "description": "Number of hours worked",
+      "default": 0
+    },
+    "overtime_hours": {
+      "type": "number",
+      "description": "Overtime hours",
+      "default": 0
+    },
+    "description": {
+      "type": "string",
+      "description": "Work description"
+    },
+    "entry_type": {
+      "type": "string",
+      "enum": [
+        "regular",
+        "overtime",
+        "project",
+        "task",
+        "other"
+      ],
+      "default": "regular",
+      "description": "Type of time entry"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "submitted",
+        "approved",
+        "rejected"
+      ],
+      "default": "draft",
+      "description": "Entry status"
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "Manager who approved"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "is_billable": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether hours are billable to client"
+    },
+    "hourly_rate": {
+      "type": "number",
+      "description": "Rate for this entry (if different from standard)",
+      "default": 0
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "date",
+    "hours"
+  ]
+}

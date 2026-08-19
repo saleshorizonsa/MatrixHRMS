@@ -1,0 +1,48 @@
+{
+  "name": "CustomDashboard",
+  "type": "object",
+  "properties": {
+    "dashboard_name": {
+      "type": "string",
+      "description": "Name of the custom dashboard"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of what this dashboard shows"
+    },
+    "owner_email": {
+      "type": "string",
+      "description": "Email of the user who created this dashboard"
+    },
+    "is_public": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this dashboard is visible to all users"
+    },
+    "layout": {
+      "type": "string",
+      "description": "JSON string containing widget layout configuration"
+    },
+    "widgets": {
+      "type": "string",
+      "description": "JSON string containing widget configurations"
+    },
+    "refresh_interval": {
+      "type": "number",
+      "default": 300,
+      "description": "Auto-refresh interval in seconds"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "archived"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "dashboard_name",
+    "owner_email"
+  ]
+}

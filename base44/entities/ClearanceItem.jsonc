@@ -1,0 +1,77 @@
+{
+  "name": "ClearanceItem",
+  "type": "object",
+  "properties": {
+    "offboarding_process_id": {
+      "type": "string",
+      "description": "Reference to OffboardingProcess"
+    },
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee being offboarded"
+    },
+    "department": {
+      "type": "string",
+      "enum": [
+        "warehouse",
+        "finance_loans",
+        "finance_customer_balances",
+        "hr_manager"
+      ],
+      "description": "Department responsible for clearance"
+    },
+    "clearance_type": {
+      "type": "string",
+      "description": "Type of clearance (e.g., Tools Return, Loan Settlement)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Details about what needs to be cleared"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "cleared",
+        "pending_action"
+      ],
+      "default": "pending"
+    },
+    "cleared_by": {
+      "type": "string",
+      "description": "User who cleared this item"
+    },
+    "clearance_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "clearance_notes": {
+      "type": "string",
+      "description": "Notes from the clearing department"
+    },
+    "outstanding_amount": {
+      "type": "number",
+      "description": "Outstanding amount (for finance clearances)"
+    },
+    "requires_documentation": {
+      "type": "boolean",
+      "default": false
+    },
+    "document_url": {
+      "type": "string",
+      "description": "Supporting clearance document"
+    },
+    "is_conditional": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this clearance is conditional (e.g., only for salesmen)"
+    }
+  },
+  "required": [
+    "offboarding_process_id",
+    "employee_id",
+    "department",
+    "clearance_type"
+  ]
+}

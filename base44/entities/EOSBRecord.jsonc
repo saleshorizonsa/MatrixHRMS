@@ -1,0 +1,217 @@
+{
+  "name": "EOSBRecord",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "calculation_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of EOSB calculation"
+    },
+    "termination_type": {
+      "type": "string",
+      "enum": [
+        "resignation",
+        "termination_with_cause",
+        "termination_without_cause",
+        "contract_end",
+        "retirement",
+        "death"
+      ],
+      "description": "Type of employment termination"
+    },
+    "hire_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "termination_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "years_of_service": {
+      "type": "number",
+      "description": "Total years of service"
+    },
+    "months_of_service": {
+      "type": "number",
+      "description": "Additional months of service"
+    },
+    "days_of_service": {
+      "type": "number",
+      "description": "Additional days of service"
+    },
+    "last_basic_salary": {
+      "type": "number",
+      "description": "Last basic salary used for calculation"
+    },
+    "include_housing_allowance": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether to include housing allowance in calculation"
+    },
+    "calculation_base": {
+      "type": "number",
+      "description": "Base salary for calculation (basic + housing if applicable)"
+    },
+    "settlement_basis": {
+      "type": "string",
+      "enum": [
+        "basic_salary",
+        "total_salary"
+      ],
+      "default": "basic_salary",
+      "description": "Settlement calculation basis: basic salary or total salary"
+    },
+    "vacation_start_year": {
+      "type": "number",
+      "description": "Start year for vacation salary calculation (e.g., 2024)"
+    },
+    "vacation_end_year": {
+      "type": "number",
+      "description": "End year for vacation salary calculation (e.g., 2026)"
+    },
+    "vacation_days_total": {
+      "type": "number",
+      "default": 0,
+      "description": "Total vacation days included in settlement (e.g., 60 days)"
+    },
+    "vacation_salary_amount": {
+      "type": "number",
+      "default": 0,
+      "description": "Amount for unused vacation days"
+    },
+    "working_days_salary": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of working days to be paid in settlement"
+    },
+    "working_days_amount": {
+      "type": "number",
+      "default": 0,
+      "description": "Amount for working days in settlement"
+    },
+    "overtime_hours": {
+      "type": "number",
+      "default": 0,
+      "description": "Overtime hours included in settlement"
+    },
+    "overtime_amount": {
+      "type": "number",
+      "default": 0,
+      "description": "Amount for overtime hours"
+    },
+    "other_benefits_description": {
+      "type": "string",
+      "description": "Description of other benefits/allowances"
+    },
+    "other_benefits_amount": {
+      "type": "number",
+      "default": 0,
+      "description": "Amount for other benefits/allowances in settlement"
+    },
+    "years_0_to_5": {
+      "type": "number",
+      "description": "Service years from 0-5",
+      "default": 0
+    },
+    "years_5_to_10": {
+      "type": "number",
+      "description": "Service years from 5-10",
+      "default": 0
+    },
+    "years_above_10": {
+      "type": "number",
+      "description": "Service years above 10",
+      "default": 0
+    },
+    "eosb_amount_0_to_5": {
+      "type": "number",
+      "description": "EOSB for first 5 years",
+      "default": 0
+    },
+    "eosb_amount_5_to_10": {
+      "type": "number",
+      "description": "EOSB for years 5-10",
+      "default": 0
+    },
+    "eosb_amount_above_10": {
+      "type": "number",
+      "description": "EOSB for years above 10",
+      "default": 0
+    },
+    "total_eosb_amount": {
+      "type": "number",
+      "description": "Total EOSB payable"
+    },
+    "deductions": {
+      "type": "number",
+      "description": "Any deductions from EOSB (loans, advances, etc.)",
+      "default": 0
+    },
+    "net_eosb_amount": {
+      "type": "number",
+      "description": "Net EOSB after deductions"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "calculated",
+        "approved",
+        "paid",
+        "cancelled",
+        "reversed"
+      ],
+      "default": "calculated"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "payment_reference": {
+      "type": "string"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "calculation_details": {
+      "type": "string",
+      "description": "Detailed calculation breakdown"
+    },
+    "created_by_email": {
+      "type": "string",
+      "description": "Email of the HR user who created this EOSB record (used for paid reversal ownership check)"
+    },
+    "reversed_by": {
+      "type": "string",
+      "description": "HR user who reversed the EOSB record"
+    },
+    "reversal_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the EOSB was reversed"
+    },
+    "reversal_reason": {
+      "type": "string",
+      "description": "Reason for reversing the EOSB (e.g., employee continuing, claimed separately)"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "termination_type",
+    "hire_date",
+    "termination_date",
+    "last_basic_salary",
+    "total_eosb_amount"
+  ]
+}

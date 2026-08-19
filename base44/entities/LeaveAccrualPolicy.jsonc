@@ -1,0 +1,99 @@
+{
+  "name": "LeaveAccrualPolicy",
+  "type": "object",
+  "properties": {
+    "policy_name": {
+      "type": "string",
+      "description": "Name of the accrual policy"
+    },
+    "leave_type": {
+      "type": "string",
+      "enum": [
+        "annual",
+        "sick",
+        "hajj",
+        "emergency",
+        "other"
+      ],
+      "description": "Type of leave this policy applies to"
+    },
+    "annual_entitlement": {
+      "type": "number",
+      "description": "Total days entitled per year",
+      "default": 21
+    },
+    "monthly_accrual_rate": {
+      "type": "number",
+      "description": "Days accrued per month"
+    },
+    "accrual_frequency": {
+      "type": "string",
+      "enum": [
+        "monthly",
+        "quarterly",
+        "annually",
+        "on_hire"
+      ],
+      "default": "monthly",
+      "description": "How often accrual is processed"
+    },
+    "probation_period_months": {
+      "type": "number",
+      "default": 3,
+      "description": "Months before accrual starts"
+    },
+    "accrue_during_probation": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether to accrue leave during probation"
+    },
+    "max_carryover": {
+      "type": "number",
+      "description": "Maximum days that can be carried to next year"
+    },
+    "carryover_expiry_months": {
+      "type": "number",
+      "description": "Months until carried forward days expire"
+    },
+    "accrue_while_on_leave": {
+      "type": "boolean",
+      "default": true,
+      "description": "Continue accrual while on leave"
+    },
+    "prorate_for_new_hires": {
+      "type": "boolean",
+      "default": true,
+      "description": "Prorate accrual for employees hired mid-month"
+    },
+    "employment_type": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "full_time",
+          "part_time",
+          "contract",
+          "temporary"
+        ]
+      },
+      "description": "Employment types this policy applies to"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "policy_name",
+    "leave_type",
+    "annual_entitlement",
+    "monthly_accrual_rate"
+  ]
+}

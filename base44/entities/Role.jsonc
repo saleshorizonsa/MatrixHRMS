@@ -1,0 +1,65 @@
+{
+  "name": "Role",
+  "type": "object",
+  "properties": {
+    "role_name": {
+      "type": "string",
+      "description": "Unique role name"
+    },
+    "role_code": {
+      "type": "string",
+      "description": "Unique role code (e.g., hr_manager, recruiter)"
+    },
+    "description": {
+      "type": "string"
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "module": {
+            "type": "string"
+          },
+          "sub_module": {
+            "type": "string"
+          },
+          "tab": {
+            "type": "string"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "description": "Array of permission objects"
+    },
+    "page_access": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Array of page names that users with this role can access"
+    },
+    "is_system_role": {
+      "type": "boolean",
+      "default": false,
+      "description": "System roles cannot be deleted"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "role_name",
+    "role_code"
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "project_code": {
+      "type": "string",
+      "description": "Unique project identifier/code"
+    },
+    "project_name": {
+      "type": "string",
+      "description": "Project name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Project description"
+    },
+    "client_name": {
+      "type": "string",
+      "description": "Client or internal department name"
+    },
+    "project_manager_id": {
+      "type": "string",
+      "description": "Reference to Employee (Project Manager)"
+    },
+    "department": {
+      "type": "string",
+      "description": "Department responsible for the project"
+    },
+    "cost_center": {
+      "type": "string",
+      "description": "Cost center code for financial tracking"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planning",
+        "in_progress",
+        "on_hold",
+        "completed",
+        "cancelled"
+      ],
+      "default": "planning",
+      "description": "Current project status"
+    },
+    "is_executed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether project has been reviewed and executed"
+    },
+    "executed_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when project was executed"
+    },
+    "executed_by": {
+      "type": "string",
+      "description": "User who executed the project"
+    },
+    "cancelled_by": {
+      "type": "string",
+      "description": "Manager who cancelled the project"
+    },
+    "cancellation_reason": {
+      "type": "string",
+      "description": "Reason for project cancellation"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "actual_start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Actual project start date"
+    },
+    "actual_end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Actual project completion date"
+    },
+    "budget": {
+      "type": "number",
+      "description": "Project budget in SAR",
+      "default": 0
+    },
+    "actual_cost": {
+      "type": "number",
+      "description": "Actual cost incurred",
+      "default": 0
+    },
+    "progress": {
+      "type": "number",
+      "description": "Project completion percentage (0-100)",
+      "default": 0
+    },
+    "total_tasks": {
+      "type": "number",
+      "description": "Total number of tasks",
+      "default": 0
+    },
+    "completed_tasks": {
+      "type": "number",
+      "description": "Number of completed tasks",
+      "default": 0
+    },
+    "team_size": {
+      "type": "number",
+      "description": "Number of team members",
+      "default": 0
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Project tags for categorization"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "low",
+      "description": "Project risk assessment"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_code",
+    "project_name",
+    "start_date",
+    "end_date"
+  ]
+}

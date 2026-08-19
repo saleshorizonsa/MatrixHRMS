@@ -1,0 +1,133 @@
+{
+  "name": "ExpenseClaim",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "travel_request_id": {
+      "type": "string",
+      "description": "Reference to TravelRequest if applicable"
+    },
+    "claim_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of claim submission"
+    },
+    "expense_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when expense was incurred"
+    },
+    "expense_type": {
+      "type": "string",
+      "enum": [
+        "flight",
+        "hotel",
+        "car_rental",
+        "fuel",
+        "meals",
+        "entertainment",
+        "transportation",
+        "office_supplies",
+        "communication",
+        "parking",
+        "other"
+      ],
+      "description": "Type of expense"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of expense"
+    },
+    "merchant": {
+      "type": "string",
+      "description": "Merchant/vendor name"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Expense amount in SAR"
+    },
+    "currency": {
+      "type": "string",
+      "default": "SAR",
+      "description": "Currency of expense"
+    },
+    "exchange_rate": {
+      "type": "number",
+      "default": 1,
+      "description": "Exchange rate if foreign currency"
+    },
+    "amount_in_sar": {
+      "type": "number",
+      "description": "Amount converted to SAR"
+    },
+    "receipt_url": {
+      "type": "string",
+      "description": "Uploaded receipt file URL"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "cash",
+        "credit_card",
+        "company_card",
+        "bank_transfer"
+      ],
+      "default": "cash"
+    },
+    "reimbursable": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether expense is reimbursable"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "submitted",
+        "under_review",
+        "approved",
+        "rejected",
+        "paid"
+      ],
+      "default": "draft"
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "Approver employee ID"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "payment_reference": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "description": "Cost center or project code"
+    },
+    "billable_to_client": {
+      "type": "boolean",
+      "default": false
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "expense_date",
+    "expense_type",
+    "amount"
+  ]
+}

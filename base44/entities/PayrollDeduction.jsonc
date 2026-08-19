@@ -1,0 +1,70 @@
+{
+  "name": "PayrollDeduction",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "deduction_type": {
+      "type": "string",
+      "enum": [
+        "gosi_employee",
+        "loan_repayment",
+        "advance_salary",
+        "absence",
+        "late_arrival",
+        "benefit_contribution",
+        "tax",
+        "penalty",
+        "other"
+      ],
+      "description": "Type of deduction"
+    },
+    "description": {
+      "type": "string",
+      "description": "Deduction description"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Deduction amount in SAR"
+    },
+    "frequency": {
+      "type": "string",
+      "enum": [
+        "one_time",
+        "monthly",
+        "quarterly",
+        "annual"
+      ],
+      "default": "monthly"
+    },
+    "start_month": {
+      "type": "string",
+      "description": "Start month (YYYY-MM)"
+    },
+    "end_month": {
+      "type": "string",
+      "description": "End month (YYYY-MM)"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "reference_id": {
+      "type": "string",
+      "description": "Reference to related entity (e.g., loan_id, benefit_id)"
+    },
+    "created_by": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "deduction_type",
+    "amount"
+  ]
+}

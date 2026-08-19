@@ -1,0 +1,95 @@
+{
+  "name": "Position",
+  "type": "object",
+  "properties": {
+    "position_title": {
+      "type": "string",
+      "description": "Formal title of the position"
+    },
+    "position_title_ar": {
+      "type": "string",
+      "description": "Position title in Arabic"
+    },
+    "position_code": {
+      "type": "string",
+      "description": "Unique position identifier code"
+    },
+    "department": {
+      "type": "string",
+      "description": "Department this position belongs to"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "Reference to Company"
+    },
+    "reports_to_position_id": {
+      "type": "string",
+      "description": "Reference to parent Position in hierarchy"
+    },
+    "level": {
+      "type": "number",
+      "description": "Organizational level (1=Executive, 2=Senior Manager, etc.)",
+      "default": 3
+    },
+    "job_grade": {
+      "type": "string",
+      "description": "Job grade or band (e.g., A1, B2, C3)"
+    },
+    "is_managerial": {
+      "type": "boolean",
+      "description": "Whether this is a managerial position",
+      "default": false
+    },
+    "responsibilities": {
+      "type": "string",
+      "description": "Key responsibilities and duties"
+    },
+    "requirements": {
+      "type": "string",
+      "description": "Required qualifications and experience"
+    },
+    "headcount_allocated": {
+      "type": "number",
+      "description": "Number of employees allocated for this position",
+      "default": 1
+    },
+    "headcount_filled": {
+      "type": "number",
+      "description": "Number of employees currently in this position",
+      "default": 0
+    },
+    "salary_range_min": {
+      "type": "number",
+      "description": "Minimum salary for this position",
+      "default": 0
+    },
+    "salary_range_max": {
+      "type": "number",
+      "description": "Maximum salary for this position",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "frozen"
+      ],
+      "default": "active",
+      "description": "Position status"
+    },
+    "is_published": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether position is visible for recruitment"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "position_title",
+    "position_code",
+    "department"
+  ]
+}

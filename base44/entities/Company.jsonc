@@ -1,0 +1,93 @@
+{
+  "name": "Company",
+  "type": "object",
+  "properties": {
+    "company_code": {
+      "type": "string",
+      "description": "Unique company code identifier"
+    },
+    "name_en": {
+      "type": "string",
+      "description": "Company name in English"
+    },
+    "name_ar": {
+      "type": "string",
+      "description": "Company name in Arabic"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "Company logo image URL"
+    },
+    "cr_number": {
+      "type": "string",
+      "description": "Commercial Registration Number"
+    },
+    "tax_number": {
+      "type": "string",
+      "description": "Tax Registration Number"
+    },
+    "gosi_number": {
+      "type": "string",
+      "description": "GOSI Registration Number"
+    },
+    "establishment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "industry": {
+      "type": "string",
+      "enum": [
+        "technology",
+        "finance",
+        "healthcare",
+        "education",
+        "manufacturing",
+        "retail",
+        "construction",
+        "other"
+      ]
+    },
+    "employee_count": {
+      "type": "number",
+      "default": 0
+    },
+    "address": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string",
+      "default": "Saudi Arabia"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "suspended"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "company_code",
+    "name_en",
+    "cr_number"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {},
+        {}
+      ]
+    }
+  }
+}

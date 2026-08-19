@@ -1,0 +1,74 @@
+{
+  "name": "Insurance",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "insurance_type": {
+      "type": "string",
+      "enum": [
+        "health",
+        "life",
+        "medical",
+        "dental",
+        "vision",
+        "disability",
+        "other"
+      ]
+    },
+    "policy_number": {
+      "type": "string"
+    },
+    "provider_name": {
+      "type": "string",
+      "description": "Insurance provider/company"
+    },
+    "coverage_amount": {
+      "type": "number",
+      "description": "Coverage amount in SAR"
+    },
+    "premium_amount": {
+      "type": "number",
+      "description": "Yearly premium"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "expiry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "expired",
+        "cancelled",
+        "pending"
+      ],
+      "default": "active"
+    },
+    "beneficiaries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Dependent IDs who are beneficiaries"
+    },
+    "document_url": {
+      "type": "string",
+      "description": "Insurance policy document"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "insurance_type",
+    "provider_name"
+  ]
+}

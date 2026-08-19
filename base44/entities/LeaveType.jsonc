@@ -1,0 +1,88 @@
+{
+  "name": "LeaveType",
+  "type": "object",
+  "properties": {
+    "leave_type_key": {
+      "type": "string",
+      "description": "Unique key matching LeaveRequest.leave_type (e.g., 'annual', 'sick')"
+    },
+    "name_en": {
+      "type": "string",
+      "description": "Leave type name in English"
+    },
+    "name_ar": {
+      "type": "string",
+      "description": "Leave type name in Arabic"
+    },
+    "icon": {
+      "type": "string",
+      "description": "Emoji icon for the leave type",
+      "default": "\ud83d\udcc5"
+    },
+    "color": {
+      "type": "string",
+      "description": "Tailwind gradient classes for the card header (e.g., 'from-blue-500 to-blue-600')",
+      "default": "from-slate-500 to-slate-600"
+    },
+    "entitlement_days": {
+      "type": "number",
+      "description": "Default annual entitlement in days (0 for unlimited or as-needed)"
+    },
+    "entitlement_description": {
+      "type": "string",
+      "description": "Human-readable entitlement summary (e.g., '21 days per year')"
+    },
+    "is_paid": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this leave type is paid"
+    },
+    "is_recurring": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether entitlement resets annually (true) or is one-time (false)"
+    },
+    "carry_forward": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether unused balance can be carried forward to the next year"
+    },
+    "max_carry_forward_days": {
+      "type": "number",
+      "description": "Maximum days that can be carried forward",
+      "default": 0
+    },
+    "requires_document": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether supporting documents are required"
+    },
+    "document_threshold_days": {
+      "type": "number",
+      "description": "Document required only if leave exceeds this many days (0 = always required)",
+      "default": 0
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of policy rules displayed to employees",
+      "default": []
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this leave type is available for new requests"
+    },
+    "sort_order": {
+      "type": "number",
+      "description": "Display order",
+      "default": 0
+    }
+  },
+  "required": [
+    "leave_type_key",
+    "name_en"
+  ]
+}

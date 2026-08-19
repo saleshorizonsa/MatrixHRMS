@@ -1,0 +1,134 @@
+{
+  "name": "VacationSettlementRequest",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee"
+    },
+    "requested_by": {
+      "type": "string",
+      "description": "Email of HR user who initiated the request"
+    },
+    "settlement_type": {
+      "type": "string",
+      "enum": [
+        "unused",
+        "advance",
+        "eosb"
+      ],
+      "description": "Type of settlement"
+    },
+    "leave_request_id": {
+      "type": "string",
+      "description": "Reference to LeaveRequest for advance settlements"
+    },
+    "termination_reason": {
+      "type": "string",
+      "description": "Reason for termination (EOSB)"
+    },
+    "termination_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Termination date (EOSB)"
+    },
+    "vacation_start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "vacation_end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "vacation_days": {
+      "type": "number",
+      "default": 0
+    },
+    "partial_month_days": {
+      "type": "number",
+      "default": 0
+    },
+    "overtime_hours": {
+      "type": "number",
+      "default": 0
+    },
+    "other_amount": {
+      "type": "number",
+      "default": 0
+    },
+    "other_description": {
+      "type": "string"
+    },
+    "deductions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "description": "Array of deduction line items"
+    },
+    "calculation_result": {
+      "type": "object",
+      "description": "Stored calculation result from backend"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_supervisor",
+        "pending_manager",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending_supervisor"
+    },
+    "supervisor_approved_by": {
+      "type": "string",
+      "description": "Email of HR Supervisor who approved"
+    },
+    "supervisor_approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "supervisor_comments": {
+      "type": "string"
+    },
+    "manager_approved_by": {
+      "type": "string",
+      "description": "Email of HR Manager who approved"
+    },
+    "manager_approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "manager_comments": {
+      "type": "string"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "rejected_by": {
+      "type": "string"
+    },
+    "rejection_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "pdf_url": {
+      "type": "string",
+      "description": "URL to generated PDF after approval"
+    }
+  },
+  "required": [
+    "employee_id",
+    "requested_by",
+    "settlement_type"
+  ]
+}

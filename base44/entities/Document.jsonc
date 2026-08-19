@@ -1,0 +1,93 @@
+{
+  "name": "Document",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "description": "Reference to Employee (optional for company documents)"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "Reference to Company (for company-wide documents)"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "contract",
+        "id_copy",
+        "passport",
+        "certificate",
+        "visa",
+        "insurance",
+        "policy",
+        "license",
+        "cr_certificate",
+        "tax_certificate",
+        "gosi_certificate",
+        "chamber_certificate",
+        "trade_license",
+        "other"
+      ]
+    },
+    "document_name": {
+      "type": "string"
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "issue_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "expiry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "alert_days": {
+      "type": "number",
+      "default": 30,
+      "description": "Days before expiry to send alert"
+    },
+    "uploaded_by": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "expired",
+        "archived"
+      ],
+      "default": "active"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "ai_tags": {
+      "type": "string",
+      "description": "AI-generated tags (comma-separated)"
+    },
+    "ai_description": {
+      "type": "string",
+      "description": "AI-generated document description"
+    },
+    "ai_priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "description": "AI-assessed priority level"
+    },
+    "ai_compliance_category": {
+      "type": "string",
+      "description": "AI-identified compliance category"
+    }
+  },
+  "required": [
+    "document_type",
+    "document_name",
+    "file_url"
+  ]
+}
