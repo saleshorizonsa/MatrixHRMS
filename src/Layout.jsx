@@ -27,6 +27,7 @@ function LayoutContent({ children }) {
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
+  const [authFailed, setAuthFailed] = useState(false);
   const { t, language } = useTranslation();
   const isRTL = language === 'ar';
   const pendingCount = usePendingRequestsCount(currentUser);
@@ -37,13 +38,22 @@ function LayoutContent({ children }) {
     const fetchUser = () => {
       base44.auth.me().then(user => {
         setCurrentUser(user);
+        setAuthFailed(false);
         
         // Check for force logout flag
         if (user.force_logout) {
           base44.auth.logout();
           return;
         }
-      }).catch(() => {});
+      }).catch(error => {
+        console.error('[Layout] Failed to load authenticated user', {
+          status: error?.status,
+          message: error?.message,
+          error,
+        });
+        setCurrentUser(null);
+        setAuthFailed(true);
+      });
     };
     
     fetchUser();
@@ -120,18 +130,34 @@ function LayoutContent({ children }) {
     };
   }, [currentUser]);
 
-  // Filter navigation based on user's page_access
+  // TEMPORARY UNBLOCK — remove once the UserRole/Role permission model is wired up.
+  //
+  // The sidebar renders empty because nothing populates page_access any more:
+  // Base44 supplied it, and its replacement (user_role -> role.permissions, via
+  // has_permission()) does not exist yet. Until it does, this falls OPEN to the
+  // full navigation rather than falling closed to nothing.
+  //
+  // This is deliberately permissive and is NOT an access control boundary — it
+  // only decides which links are drawn. Restore a deny-by-default stance here
+  // once has_permission() drives the menu.
   const filterNavigationByAccess = (sections) => {
-    // Admin sees everything
-    if (currentUser?.role === 'admin') {
+    // Still loading, or the user fetch failed — show everything rather than
+    // flashing an empty sidebar.
+    if (!currentUser) {
       return sections;
     }
 
-    // If user has no page_access array or it's empty, show no modules
-    if (!currentUser?.page_access || currentUser.page_access.length === 0) {
-      return []; // No access
+    // Admin sees everything.
+    if (currentUser.role === 'admin') {
+      return sections;
     }
 
+    // No page_access set yet — see the TEMPORARY note above.
+    if (!currentUser.page_access || currentUser.page_access.length === 0) {
+      return sections;
+    }
+
+    // page_access IS populated, so apply the real filter.
     // Pages that are always accessible to all users
     const alwaysAllowed = ['AIAssistant'];
 
@@ -302,43 +328,51 @@ function LayoutContent({ children }) {
           
           {/* Navigation */}
           <div className="flex-1 overflow-y-auto p-3">
-            {filteredNavigationSections.map((section, sectionIndex) => (
-              <Collapsible
-                key={section.title}
-                defaultOpen={sectionIndex === 0 || sectionIndex === 1}
-                className="mb-2"
-              >
-                <CollapsibleTrigger className={`flex items-center justify-between w-full px-3 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider hover:text-emerald-700 transition-colors group ${isRTL ? 'flex-row-reverse' : ''}`}>
-                  <span>{section.title}</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform group-data-[state=open]:rotate-180 ${isRTL ? 'rotate-180 group-data-[state=open]:rotate-0' : ''}`} />
-                </CollapsibleTrigger>
-                <CollapsibleContent>
-                  <div className="space-y-1 mt-1">
-                    {section.items.map((item) => (
-                      <Link
-                        key={item.title}
-                        to={item.url}
-                        onClick={() => setSidebarOpen(false)}
-                        className={`
-                          flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200
-                          ${isRTL ? 'flex-row-reverse' : ''}
-                          ${location.pathname === item.url 
-                            ? 'bg-gradient-to-r from-emerald-600 to-emerald-700 text-white shadow-lg shadow-emerald-500/30 font-medium' 
-                            : 'hover:bg-emerald-50 text-slate-700 hover:text-emerald-700'
-                          }
-                        `}
-                      >
-                        <item.icon className="w-4 h-4 shrink-0" />
-                        <span className="text-sm">{item.title}</span>
-                        {item.page === 'Approvals' && (
-                          <PendingRequestsBadge count={pendingCount} />
-                        )}
-                      </Link>
-                    ))}
-                  </div>
-                </CollapsibleContent>
-              </Collapsible>
-            ))}
+            {authFailed ? (
+              <div className="m-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                Not signed in - check the browser console
+              </div>
+            ) : !currentUser ? (
+              <div className="p-3 text-sm text-slate-500">Loading modules...</div>
+            ) : (
+              filteredNavigationSections.map((section, sectionIndex) => (
+                <Collapsible
+                  key={section.title}
+                  defaultOpen={sectionIndex === 0 || sectionIndex === 1}
+                  className="mb-2"
+                >
+                  <CollapsibleTrigger className={`flex items-center justify-between w-full px-3 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider hover:text-emerald-700 transition-colors group ${isRTL ? 'flex-row-reverse' : ''}`}>
+                    <span>{section.title}</span>
+                    <ChevronDown className={`w-4 h-4 transition-transform group-data-[state=open]:rotate-180 ${isRTL ? 'rotate-180 group-data-[state=open]:rotate-0' : ''}`} />
+                  </CollapsibleTrigger>
+                  <CollapsibleContent>
+                    <div className="space-y-1 mt-1">
+                      {section.items.map((item) => (
+                        <Link
+                          key={item.title}
+                          to={item.url}
+                          onClick={() => setSidebarOpen(false)}
+                          className={`
+                            flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200
+                            ${isRTL ? 'flex-row-reverse' : ''}
+                            ${location.pathname === item.url
+                              ? 'bg-gradient-to-r from-emerald-600 to-emerald-700 text-white shadow-lg shadow-emerald-500/30 font-medium'
+                              : 'hover:bg-emerald-50 text-slate-700 hover:text-emerald-700'
+                            }
+                          `}
+                        >
+                          <item.icon className="w-4 h-4 shrink-0" />
+                          <span className="text-sm">{item.title}</span>
+                          {item.page === 'Approvals' && (
+                            <PendingRequestsBadge count={pendingCount} />
+                          )}
+                        </Link>
+                      ))}
+                    </div>
+                  </CollapsibleContent>
+                </Collapsible>
+              ))
+            )}
           </div>
 
           {/* Footer */}
