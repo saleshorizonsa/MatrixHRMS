@@ -328,14 +328,19 @@ function LayoutContent({ children }) {
           
           {/* Navigation */}
           <div className="flex-1 overflow-y-auto p-3">
-            {authFailed ? (
+            {/* TEMPORARY — pairs with the note on filterNavigationByAccess.
+                The navigation renders unconditionally: an auth failure or a
+                still-loading user annotates the sidebar instead of replacing it,
+                so base44.auth.me() failing no longer leaves it blank. */}
+            {authFailed && (
               <div className="m-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
                 Not signed in - check the browser console
               </div>
-            ) : !currentUser ? (
+            )}
+            {!currentUser && !authFailed && (
               <div className="p-3 text-sm text-slate-500">Loading modules...</div>
-            ) : (
-              filteredNavigationSections.map((section, sectionIndex) => (
+            )}
+            {filteredNavigationSections.map((section, sectionIndex) => (
                 <Collapsible
                   key={section.title}
                   defaultOpen={sectionIndex === 0 || sectionIndex === 1}
@@ -371,8 +376,7 @@ function LayoutContent({ children }) {
                     </div>
                   </CollapsibleContent>
                 </Collapsible>
-              ))
-            )}
+            ))}
           </div>
 
           {/* Footer */}
