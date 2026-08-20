@@ -27,6 +27,8 @@ import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { toast } from "sonner";
 import { format, isWithinInterval, addDays } from "date-fns";
+import { calculateAnnualLeaveEntitlement } from '@/lib/saudiLaborCalculations';
+import { MATRIX_CONFIG } from '@/lib/matrixConfig';
 
 export default function LeaveManagement() {
   const { t, language } = useTranslation();
@@ -109,26 +111,10 @@ export default function LeaveManagement() {
   useEffect(() => {
     if (currentUser && !loadingBalances && leaveBalances.length === 0) {
       const currentYear = new Date().getFullYear();
-      const hireDate = new Date(currentUser.hire_date);
-      const hireYear = hireDate.getFullYear();
-      
-      // Calculate annual leave based on hire date
-      let annualLeaveEntitlement = 21; // Default full entitlement
-      
-      if (hireYear === currentYear) {
-        // Pro-rate for first year based on months worked
-        const monthsWorked = 12 - hireDate.getMonth();
-        annualLeaveEntitlement = Math.round((21 / 12) * monthsWorked);
-      } else {
-        // Calculate based on years of service (Saudi labor law)
-        const yearsOfService = currentYear - hireYear;
-        if (yearsOfService < 5) {
-          annualLeaveEntitlement = 21;
-        } else {
-          // 30 days after 5 years of service
-          annualLeaveEntitlement = 30;
-        }
-      }
+      // Article 109: 21 days, rising to 30 on completion of five years of
+      // continuous service measured from the hire date, not the hire year.
+      const { entitlementDays: annualLeaveEntitlement } =
+        calculateAnnualLeaveEntitlement(currentUser, new Date(), MATRIX_CONFIG);
       
       const defaultBalances = [
         { employee_id: currentUser.id, leave_type: 'annual', year: currentYear, total_entitled: annualLeaveEntitlement, used: 0, pending: 0, remaining: annualLeaveEntitlement },

@@ -204,6 +204,25 @@
     },
     "notes": {
       "type": "string"
+    },
+    "article80_grounds": {
+      "type": "string",
+      "description": "Article 80 statutory ground. Required when termination_type is termination_with_cause.",
+      "enum": [
+        "assault_on_employer_or_manager",
+        "failure_to_perform_essential_obligations",
+        "dishonesty_or_bad_faith",
+        "deliberate_material_loss",
+        "forged_credentials",
+        "probation_period_dismissal",
+        "unexcused_absence_exceeding_limits",
+        "exploiting_position_for_personal_gain",
+        "disclosing_workplace_secrets"
+      ]
+    },
+    "article80_note": {
+      "type": "string",
+      "description": "Written record of the circumstances. Required when termination_type is termination_with_cause."
     }
   },
   "required": [

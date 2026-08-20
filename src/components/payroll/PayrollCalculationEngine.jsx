@@ -1,4 +1,5 @@
-import { calculateGOSI } from './GOSICalculator';
+import { calculateGOSI } from '@/lib/saudiLaborCalculations';
+import { MATRIX_CONFIG } from '@/lib/matrixConfig';
 
 /**
  * Comprehensive Payroll Calculation Engine
@@ -34,6 +35,7 @@ export function calculateMonthlyPayroll(employee, timeEntries = [], attendance =
     gosi_employee: 0,
     gosi_employer: 0,
     gosi_calculation_base: 0,
+    gosi_warnings: [],
     absence_deduction: 0,
     late_deduction: 0,
     loan_deduction: deductions.loan_deduction || 0,
@@ -136,12 +138,17 @@ export function calculateMonthlyPayroll(employee, timeEntries = [], attendance =
     calculation.total_variable_earnings;
 
   // 7. Calculate GOSI contributions
-  if (employee.gosi_applicable) {
-    const gosiCalc = calculateGOSI(employee);
-    calculation.gosi_employee = gosiCalc.employeeShare;
-    calculation.gosi_employer = gosiCalc.employerShare;
-    calculation.gosi_calculation_base = gosiCalc.gosiBase;
-  }
+  // The shared engine checks employee.gosi_applicable internally and returns
+  // zeros when exempt, so an outer guard is not needed.
+  const gosiCalc = calculateGOSI(
+    { ...employee, ...calculation },
+    { tiers: deductions.gosiTiers || null },
+    MATRIX_CONFIG
+  );
+  calculation.gosi_employee = gosiCalc.employeeShare;
+  calculation.gosi_employer = gosiCalc.employerShare;
+  calculation.gosi_calculation_base = gosiCalc.base;
+  calculation.gosi_warnings = gosiCalc.warnings;
 
   // 8. Calculate total deductions
   calculation.total_deductions = 

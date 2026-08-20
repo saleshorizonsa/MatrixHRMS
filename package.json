@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "gen:schema": "node scripts/gen-schema.cjs base44/entities supabase/migrations && node scripts/check-refs.cjs supabase/migrations",
     "supabase:check": "node scripts/smoke-test.mjs",
-    "check:refs": "node scripts/check-refs.cjs supabase/migrations"
+    "check:refs": "node scripts/check-refs.cjs supabase/migrations",
+    "test:labor": "node scripts/test-labor-calculations.mjs"
   },
   "dependencies": {
     "@base44/sdk": "^0.8.43",

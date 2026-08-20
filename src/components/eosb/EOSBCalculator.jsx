@@ -8,12 +8,30 @@ import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from '@/lib/utils';
-import { Calculator, FileText, CheckCircle2, CalendarIcon } from "lucide-react";
+import { Calculator, FileText, CheckCircle2, CalendarIcon, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
+import {
+  calculateEOSB as calculateEOSBShared,
+  ARTICLE_80_GROUNDS,
+} from '@/lib/saudiLaborCalculations';
+import { MATRIX_CONFIG } from '@/lib/matrixConfig';
+
+// UI value -> engine terminationType. termination_with_cause is an Article 80
+// dismissal and carries NO award; it previously fell through to a full one.
+const TERMINATION_TYPE_MAP = {
+  resignation: 'resignation',
+  termination_with_cause: 'terminationForCause',
+  termination_without_cause: 'terminationWithoutCause',
+  contract_end: 'contractEnd',
+  retirement: 'retirement',
+  death: 'death',
+};
 
 export default function EOSBCalculator({ employee, onCalculationComplete }) {
   const [formData, setFormData] = useState({
     termination_type: 'resignation',
+    article80_grounds: '',
+    article80_note: '',
     termination_date: new Date().toISOString().split('T')[0],
     last_basic_salary: employee?.basic_salary || 0,
     last_working_day: '',
@@ -27,6 +45,7 @@ export default function EOSBCalculator({ employee, onCalculationComplete }) {
   });
 
   const [result, setResult] = useState(null);
+  const [forfeitureAcknowledged, setForfeitureAcknowledged] = useState(false);
 
   const calculateEOSB = () => {
     if (!employee?.hire_date) {
@@ -83,50 +102,47 @@ export default function EOSBCalculator({ employee, onCalculationComplete }) {
     const fractionalYears = diffDays / 365;
     const isResignation = formData.termination_type === 'resignation';
 
-    // Article 84 base award: half month/year for first 5 years, full month/year thereafter
-    let baseAward = 0;
-    let years_0_to_5 = 0;
-    let years_5_to_10 = 0;
-    let years_above_10 = 0;
-    let eosb_0_to_5 = 0;
-    let eosb_5_to_10 = 0;
-    let eosb_above_10 = 0;
-
-    if (fractionalYears <= 5) {
-      years_0_to_5 = fractionalYears;
-      eosb_0_to_5 = fractionalYears * (calculationBase / 2);
-      baseAward = eosb_0_to_5;
-    } else if (fractionalYears <= 10) {
-      years_0_to_5 = 5;
-      years_5_to_10 = fractionalYears - 5;
-      eosb_0_to_5 = 5 * (calculationBase / 2);
-      eosb_5_to_10 = (fractionalYears - 5) * calculationBase;
-      baseAward = eosb_0_to_5 + eosb_5_to_10;
-    } else {
-      years_0_to_5 = 5;
-      years_5_to_10 = 5;
-      years_above_10 = fractionalYears - 10;
-      eosb_0_to_5 = 5 * (calculationBase / 2);
-      eosb_5_to_10 = 5 * calculationBase;
-      eosb_above_10 = (fractionalYears - 10) * calculationBase;
-      baseAward = eosb_0_to_5 + eosb_5_to_10 + eosb_above_10;
+    // Articles 84, 85, 87 and 80 all come from the shared engine. This component
+    // previously carried its own copy of the band arithmetic on a 365-day year,
+    // which disagreed with the backend settlement function's 360-day year and
+    // had no Article 80 handling at all - a dismissal for cause paid in full.
+    // Do not reintroduce calculation logic here.
+    const terminationType = TERMINATION_TYPE_MAP[formData.termination_type];
+    let engine;
+    try {
+      engine = calculateEOSBShared(
+        {
+          ...employee,
+          hire_date: employee.hire_date,
+          basic_salary: parseFloat(formData.last_basic_salary) || 0,
+        },
+        {
+          terminationDate: formData.termination_date,
+          terminationType,
+          article80: {
+            grounds: formData.article80_grounds,
+            note: formData.article80_note,
+          },
+        },
+        MATRIX_CONFIG
+      );
+    } catch (engineError) {
+      toast.error(engineError.message);
+      return;
     }
 
-    // Article 85 resignation reduction (applied on top of the base award)
-    let resignationMultiplier = 1;
-    if (isResignation) {
-      if (fractionalYears < 2) {
-        resignationMultiplier = 0;
-      } else if (fractionalYears < 5) {
-        resignationMultiplier = 1 / 3;
-      } else if (fractionalYears < 10) {
-        resignationMultiplier = 2 / 3;
-      } else {
-        resignationMultiplier = 1;
-      }
-    }
+    const baseAward = engine.fullAward.total;
+    // EOSBRecord keeps three display bands; the engine has the two the statute
+    // defines, so the second is split for presentation only.
+    const years_0_to_5 = engine.fullAward.firstBandYears;
+    const years_5_to_10 = Math.min(engine.fullAward.secondBandYears, 5);
+    const years_above_10 = Math.max(engine.fullAward.secondBandYears - 5, 0);
+    const eosb_0_to_5 = engine.fullAward.firstBandAmount;
+    const eosb_5_to_10 = years_5_to_10 * calculationBase;
+    const eosb_above_10 = years_above_10 * calculationBase;
 
-    const eosbAmount = baseAward * resignationMultiplier;
+    const resignationMultiplier = engine.reduction.fraction;
+    const eosbAmount = engine.grossAward;
 
     let calculationDetails = `Base: ${baseBreakdown}\n`;
     calculationDetails += `Service: ${years}y ${months}m ${days}d (${fractionalYears.toFixed(2)} years)\n`;
@@ -179,20 +195,44 @@ export default function EOSBCalculator({ employee, onCalculationComplete }) {
       total_deductions: totalDeductions,
       net_eosb_amount: netAmount,
       calculation_details: calculationDetails,
+      article80_grounds: formData.article80_grounds || null,
+      article80_note: formData.article80_note || null,
+      forfeited: engine.forfeited,
+      forfeited_amount: engine.forfeitedAmount,
+      reduction_basis: engine.reduction.basis,
       status: 'calculated'
     };
 
     setResult(calculationResult);
+    setForfeitureAcknowledged(false);
     toast.success('EOSB calculated successfully');
   };
 
+  // A nil settlement must never be the silent result of picking a dropdown
+  // option. When the award is forfeited the operator has to tick an explicit
+  // acknowledgement showing the amount being withheld before it can be saved.
+  const forfeitureBlocked = result?.forfeited && !forfeitureAcknowledged;
+
+  const guardForfeiture = () => {
+    if (forfeitureBlocked) {
+      toast.error(
+        `This settlement pays 0 SAR and forfeits ${Number(result.forfeited_amount).toLocaleString()} SAR. ` +
+        'Confirm the forfeiture before saving.'
+      );
+      return false;
+    }
+    return true;
+  };
+
   const handleSave = () => {
+    if (!guardForfeiture()) return;
     if (onCalculationComplete) {
       onCalculationComplete({ ...result, status: 'calculated' });
     }
   };
 
   const handleSaveDraft = () => {
+    if (!guardForfeiture()) return;
     if (onCalculationComplete) {
       onCalculationComplete({ ...result, status: 'draft' });
     }
@@ -244,13 +284,54 @@ export default function EOSBCalculator({ employee, onCalculationComplete }) {
             </div>
             <div>
               <Label>Termination Date *</Label>
-              <Input 
+              <Input
                 type="date"
                 value={formData.termination_date}
                 onChange={(e) => setFormData({...formData, termination_date: e.target.value})}
               />
             </div>
           </div>
+
+          {/* Article 80 grounds are a closed statutory list, not employer
+              discretion. The engine refuses to produce a nil award without both
+              a recognised ground and a written note. */}
+          {formData.termination_type === 'termination_with_cause' && (
+            <div className="rounded-xl border-2 border-amber-300 bg-amber-50 p-4 space-y-3">
+              <div className="flex items-start gap-2">
+                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                <p className="text-sm text-amber-900">
+                  Dismissal under Article 80 carries <strong>no end-of-service award</strong>.
+                  A statutory ground and a written record are required.
+                </p>
+              </div>
+              <div>
+                <Label>Article 80 Ground *</Label>
+                <Select
+                  value={formData.article80_grounds}
+                  onValueChange={(value) => setFormData({ ...formData, article80_grounds: value })}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select the statutory ground" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {ARTICLE_80_GROUNDS.map((ground) => (
+                      <SelectItem key={ground} value={ground}>
+                        {ground.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase())}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label>Record of Circumstances *</Label>
+                <Input
+                  value={formData.article80_note}
+                  onChange={(e) => setFormData({ ...formData, article80_note: e.target.value })}
+                  placeholder="Dates, incident, evidence held"
+                />
+              </div>
+            </div>
+          )}
 
           <div className="grid md:grid-cols-3 gap-4">
             <div>
@@ -588,14 +669,52 @@ export default function EOSBCalculator({ employee, onCalculationComplete }) {
               </div>
             </div>
 
+            {result.forfeited && (
+              <div className="rounded-xl border-2 border-red-300 bg-red-50 p-4 mb-3">
+                <div className="flex items-start gap-3">
+                  <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                  <div className="flex-1">
+                    <p className="font-semibold text-red-900">
+                      This settlement pays nothing
+                    </p>
+                    <p className="text-sm text-red-800 mt-1">
+                      {Number(result.forfeited_amount).toLocaleString()} SAR of end-of-service
+                      benefit is being forfeited. Basis: {result.reduction_basis}
+                    </p>
+                    <label className="flex items-start gap-2 mt-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        className="mt-1"
+                        checked={forfeitureAcknowledged}
+                        onChange={(e) => setForfeitureAcknowledged(e.target.checked)}
+                      />
+                      <span className="text-sm text-red-900">
+                        I confirm the employee is not entitled to an end-of-service award and
+                        that {Number(result.forfeited_amount).toLocaleString()} SAR is correctly withheld.
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            )}
+
             <div className="flex gap-3">
-              <Button onClick={handleSaveDraft} variant="outline" className="flex-1 border-amber-300 text-amber-700 hover:bg-amber-50">
+              <Button
+                onClick={handleSaveDraft}
+                disabled={forfeitureBlocked}
+                variant="outline"
+                className="flex-1 border-amber-300 text-amber-700 hover:bg-amber-50 disabled:opacity-50"
+              >
                 <FileText className="w-4 h-4 mr-2" />
                 Save as Draft
               </Button>
-              <Button onClick={handleSave} className="flex-1 bg-emerald-600 hover:bg-emerald-700">
+              <Button
+                onClick={handleSave}
+                disabled={forfeitureBlocked}
+                className="flex-1 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50"
+              >
                 <CheckCircle2 className="w-4 h-4 mr-2" />
-                Save & Confirm
+                Save &amp; Confirm
               </Button>
             </div>
             <p className="text-xs text-slate-500 text-center">

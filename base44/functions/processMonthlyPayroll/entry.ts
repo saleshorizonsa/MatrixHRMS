@@ -1,4 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.4';
+import { calculateGOSI as sharedCalculateGOSI } from '../_shared/saudiLaborCalculations.js';
+import { MATRIX_CONFIG } from '../_shared/matrixConfig.js';
 
 /**
  * Process monthly payroll for all employees or specific employees
@@ -6,43 +8,24 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.4';
  * Creates payroll records for the specified month
  */
 
-// Default GOSI Contribution Rates (as of 2024) — overridden by AppSettings tiers if configured
-const DEFAULT_GOSI_RATES = {
-  saudi_employee: 0.10,
-  saudi_employer: 0.12,
-  non_saudi_employer: 0.02,
-};
-
-function findGosiTier(gosiTiers, salaryBasis) {
-  if (!gosiTiers || gosiTiers.length === 0) return null;
-  return gosiTiers.find(tier => {
-    const aboveMin = salaryBasis >= (tier.min_salary || 0);
-    const belowMax = !tier.max_salary || tier.max_salary === 0 || salaryBasis <= tier.max_salary;
-    return aboveMin && belowMax;
-  }) || null;
-}
-
 function calculateGOSI(employee, salaryBasis, gosiTiers) {
-  const isSaudi = employee.nationality === 'Saudi' || employee.nationality === 'Saudi Arabia';
-  const tier = findGosiTier(gosiTiers, salaryBasis);
+  const gosi = sharedCalculateGOSI(
+    { ...employee, gosi_salary_basis: salaryBasis },
+    { tiers: gosiTiers },
+    MATRIX_CONFIG
+  );
 
-  const employeeRate = tier ? tier.saudi_employee_rate : DEFAULT_GOSI_RATES.saudi_employee;
-  const saudiEmployerRate = tier ? tier.saudi_employer_rate : DEFAULT_GOSI_RATES.saudi_employer;
-  const nonSaudiEmployerRate = tier ? tier.non_saudi_employer_rate : DEFAULT_GOSI_RATES.non_saudi_employer;
-
-  if (isSaudi) {
-    return {
-      employee_contribution: salaryBasis * employeeRate,
-      employer_contribution: salaryBasis * saudiEmployerRate,
-      is_saudi: true
-    };
-  } else {
-    return {
-      employee_contribution: 0,
-      employer_contribution: salaryBasis * nonSaudiEmployerRate,
-      is_saudi: false
-    };
+  // Log rather than swallow - these indicate employee records needing cleanup.
+  for (const warning of gosi.warnings) {
+    console.warn(`[GOSI] ${warning}`);
   }
+
+  return {
+    employee_contribution: gosi.employeeShare,
+    employer_contribution: gosi.employerShare,
+    is_saudi: gosi.isSaudi,
+    warnings: gosi.warnings,
+  };
 }
 
 function calculateWorkingDays(month, year) {

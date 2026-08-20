@@ -1,5 +1,19 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
 import { jsPDF } from 'npm:jspdf@2.5.1';
+import { calculateEOSB } from '../_shared/saudiLaborCalculations.js';
+import { MATRIX_CONFIG } from '../_shared/matrixConfig.js';
+
+const TERMINATION_TYPE_MAP = {
+  resignation: 'resignation',
+  termination: 'termination',
+  // Article 80 dismissal: NO end-of-service award. Previously mapped to
+  // 'terminationWithCause', which the engine treated as a full award.
+  termination_with_cause: 'terminationForCause',
+  termination_without_cause: 'terminationWithoutCause',
+  contract_end: 'contractEnd',
+  retirement: 'retirement',
+  death: 'death',
+};
 
 Deno.serve(async (req) => {
   try {
@@ -15,7 +29,13 @@ Deno.serve(async (req) => {
       vacation_start_date, vacation_end_date, vacation_days,
       partial_month_days, overtime_hours, other_amount, other_description,
       deductions,
-      generate_pdf 
+      // Article 87 exceptions - restore the full award on resignation
+      force_majeure, female_marriage_exception, female_childbirth_exception,
+      // Article 80 dismissal - required whenever termination_reason is
+      // termination_with_cause. The engine refuses to produce a nil award
+      // without both of these.
+      article80_grounds, article80_note,
+      generate_pdf
     } = await req.json();
 
     if (!employee_id || !settlement_type) {
@@ -193,38 +213,47 @@ Deno.serve(async (req) => {
         return Response.json({ error: 'Approved leave request not found' }, { status: 404 });
       }
     } else if (settlement_type === 'eosb') {
-      // Calculate End-of-Service Benefits
-      const hireDate = new Date(employee.hire_date);
-      const termDate = new Date(termination_date);
-      
-      const yearsDiff = termDate.getFullYear() - hireDate.getFullYear();
-      const monthsDiff = termDate.getMonth() - hireDate.getMonth();
-      const daysDiff = termDate.getDate() - hireDate.getDate();
-      
-      const yearsOfService = monthsDiff < 0 || (monthsDiff === 0 && daysDiff < 0) ? yearsDiff - 1 : yearsDiff;
-      const monthsOfService = monthsDiff < 0 ? 12 + monthsDiff : monthsDiff;
-      const daysOfService = daysDiff < 0 ? 30 + daysDiff : daysDiff;
+      const terminationType = TERMINATION_TYPE_MAP[termination_reason];
+      if (!terminationType) {
+        return Response.json({
+          error: `Unrecognised termination_reason "${termination_reason}". ` +
+                 `Expected one of: ${Object.keys(TERMINATION_TYPE_MAP).join(', ')}`
+        }, { status: 400 });
+      }
 
-      const calculationBase = basic_salary + housing_allowance;
-      const dailySalary = calculationBase / 30;
-
-      let eosbAmount = 0;
-      let eosb_0_to_5 = 0;
-      let eosb_5_to_10 = 0;
-      let eosb_above_10 = 0;
-
-      if (yearsOfService <= 5) {
-        eosb_0_to_5 = (yearsOfService * 0.5 * calculationBase) + (monthsOfService * 0.5 * dailySalary * 30 / 12) + (daysOfService * 0.5 * dailySalary);
-        eosbAmount = eosb_0_to_5;
-      } else if (yearsOfService <= 10) {
-        eosb_0_to_5 = 5 * 0.5 * calculationBase;
-        eosb_5_to_10 = ((yearsOfService - 5) * calculationBase) + (monthsOfService * dailySalary * 30 / 12) + (daysOfService * dailySalary);
-        eosbAmount = eosb_0_to_5 + eosb_5_to_10;
-      } else {
-        eosb_0_to_5 = 5 * 0.5 * calculationBase;
-        eosb_5_to_10 = 5 * calculationBase;
-        eosb_above_10 = ((yearsOfService - 10) * calculationBase) + (monthsOfService * dailySalary * 30 / 12) + (daysOfService * dailySalary);
-        eosbAmount = eosb_0_to_5 + eosb_5_to_10 + eosb_above_10;
+      // The engine throws rather than silently returning nil when an Article 80
+      // dismissal arrives without recorded grounds and a note. Surface that as a
+      // 400 the caller can act on, not a 500.
+      let eosb;
+      try {
+        eosb = calculateEOSB(
+        {
+          ...employee,
+          basic_salary,
+          housing_allowance,
+          transport_allowance,
+        },
+        {
+          terminationDate: termination_date,
+          terminationType,
+          deductions: totalDeductions,
+          article87: {
+            forceMajeure: !!force_majeure,
+            femaleMarriageWithinSixMonths: !!female_marriage_exception,
+            femaleChildbirthWithinThreeMonths: !!female_childbirth_exception,
+          },
+          article80: {
+            grounds: article80_grounds,
+            note: article80_note,
+          },
+        },
+        MATRIX_CONFIG
+        );
+      } catch (eosbError) {
+        return Response.json({
+          error: eosbError.message,
+          code: 'ARTICLE_80_GROUNDS_REQUIRED',
+        }, { status: 400 });
       }
 
       result.settlement_days = null;
@@ -233,16 +262,22 @@ Deno.serve(async (req) => {
         termination_reason,
         termination_date,
         hire_date: employee.hire_date,
-        years_of_service: yearsOfService,
-        months_of_service: monthsOfService,
-        days_of_service: daysOfService,
-        calculation_base: calculationBase.toFixed(2),
-        eosb_0_to_5: eosb_0_to_5.toFixed(2),
-        eosb_5_to_10: eosb_5_to_10.toFixed(2),
-        eosb_above_10: eosb_above_10.toFixed(2)
+        years_of_service: eosb.service.years,
+        months_of_service: eosb.service.months,
+        days_of_service: eosb.service.days,
+        fractional_years: eosb.service.fractionalYears,
+        calculation_base: eosb.wage.monthly.toFixed(2),
+        wage_components: eosb.wage.components,
+        full_award: eosb.fullAward.total.toFixed(2),
+        reduction_factor: eosb.reduction.fraction,
+        reduction_basis: eosb.reduction.basis,
+        eosb_0_to_5: eosb.fullAward.firstBandAmount.toFixed(2),
+        eosb_5_to_10: eosb.fullAward.secondBandAmount.toFixed(2),
+        eosb_above_10: '0.00',
+        explanation: eosb.explanation,
       };
-      result.gross_settlement = eosbAmount.toFixed(2);
-      result.settlement_amount = (eosbAmount - totalDeductions).toFixed(2);
+      result.gross_settlement = eosb.grossAward.toFixed(2);
+      result.settlement_amount = eosb.netPayable.toFixed(2);
 
       await base44.asServiceRole.entities.EOSBRecord.create({
         employee_id,
@@ -250,22 +285,22 @@ Deno.serve(async (req) => {
         termination_type: termination_reason,
         hire_date: employee.hire_date,
         termination_date,
-        years_of_service: yearsOfService,
-        months_of_service: monthsOfService,
-        days_of_service: daysOfService,
+        years_of_service: eosb.service.years,
+        months_of_service: eosb.service.months,
+        days_of_service: eosb.service.days,
         last_basic_salary: basic_salary,
         include_housing_allowance: true,
-        calculation_base: parseFloat(calculationBase.toFixed(2)),
-        years_0_to_5: Math.min(5, yearsOfService),
-        years_5_to_10: Math.max(0, Math.min(5, yearsOfService - 5)),
-        years_above_10: Math.max(0, yearsOfService - 10),
-        eosb_amount_0_to_5: parseFloat(eosb_0_to_5.toFixed(2)),
-        eosb_amount_5_to_10: parseFloat(eosb_5_to_10.toFixed(2)),
-        eosb_amount_above_10: parseFloat(eosb_above_10.toFixed(2)),
-        total_eosb_amount: parseFloat(eosbAmount.toFixed(2)),
-        net_eosb_amount: parseFloat(eosbAmount.toFixed(2)),
+        calculation_base: eosb.wage.monthly,
+        years_0_to_5: eosb.fullAward.firstBandYears,
+        years_5_to_10: Math.min(eosb.fullAward.secondBandYears, 5),
+        years_above_10: Math.max(eosb.fullAward.secondBandYears - 5, 0),
+        eosb_amount_0_to_5: eosb.fullAward.firstBandAmount,
+        eosb_amount_5_to_10: eosb.fullAward.secondBandAmount,
+        eosb_amount_above_10: 0,
+        total_eosb_amount: eosb.grossAward,
+        net_eosb_amount: eosb.netPayable,
         status: 'calculated',
-        notes: 'Calculated via Vacation Settlement'
+        notes: eosb.explanation.join('\n'),
       });
 
     } else {

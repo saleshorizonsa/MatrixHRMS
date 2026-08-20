@@ -1,81 +1,43 @@
 import React from 'react';
+import { calculateGOSI } from '@/lib/saudiLaborCalculations';
+import { MATRIX_CONFIG } from '@/lib/matrixConfig';
+import { AlertTriangle } from 'lucide-react';
 
-/**
- * GOSI Calculation as per Saudi Arabia regulations (2024)
- * 
- * For Saudi Nationals:
- * - Employee contribution: 10% (Annuities Branch only)
- * - Employer contribution: 12% (9% Annuities + 2% Hazards + 1% SANED)
- * 
- * For Non-Saudi (Expats):
- * - Employee contribution: 0%
- * - Employer contribution: 2% (Occupational Hazards only)
- * 
- * GOSI Calculation Base: Basic Salary + Housing Allowance (capped at 45,000 SAR)
- * 
- * If employee has gosi_salary_basis defined, use that; otherwise calculate from basic + housing
- */
+// Re-exported so existing imports keep working. The implementation now lives
+// in the shared engine - do NOT add calculation logic to this file.
+export { calculateGOSI };
 
-export const calculateGOSI = (employee, salaryComponents) => {
-  const { basic_salary = 0, housing_allowance = 0 } = salaryComponents;
-  
-  // Check if employee is Saudi
-  const isSaudi = employee?.nationality?.toLowerCase() === 'saudi' || 
-                  employee?.nationality?.toLowerCase() === 'saudi arabia' ||
-                  employee?.nationality?.toLowerCase() === 'ksa';
-
-  // Use employee's gosi_salary_basis if available, otherwise calculate
-  let gosiBase = 0;
-  
-  if (employee?.gosi_salary_basis && employee.gosi_salary_basis > 0) {
-    // Use the pre-defined GOSI salary basis from employee record
-    gosiBase = employee.gosi_salary_basis;
-  } else {
-    // Calculate GOSI base = Basic + Housing (capped at 45,000 SAR)
-    gosiBase = basic_salary + housing_allowance;
-    const GOSI_CAP = 45000;
-    
-    if (gosiBase > GOSI_CAP) {
-      gosiBase = GOSI_CAP;
-    }
-  }
-
-  let employeeShare = 0;
-  let employerShare = 0;
-
-  if (isSaudi) {
-    // Saudi National
-    employeeShare = gosiBase * 0.10; // 10% employee
-    employerShare = gosiBase * 0.12; // 12% employer (9% + 2% + 1%)
-  } else {
-    // Non-Saudi (Expat)
-    employeeShare = 0; // No employee contribution
-    employerShare = gosiBase * 0.02; // 2% employer (Occupational Hazards only)
-  }
-
-  return {
-    gosiBase: parseFloat(gosiBase.toFixed(2)),
-    employeeShare: parseFloat(employeeShare.toFixed(2)),
-    employerShare: parseFloat(employerShare.toFixed(2)),
-    totalGOSI: parseFloat((employeeShare + employerShare).toFixed(2)),
-    isSaudi,
-    breakdown: {
-      annuities_employee: isSaudi ? parseFloat((gosiBase * 0.10).toFixed(2)) : 0,
-      annuities_employer: isSaudi ? parseFloat((gosiBase * 0.09).toFixed(2)) : 0,
-      hazards: parseFloat((gosiBase * 0.02).toFixed(2)),
-      saned: isSaudi ? parseFloat((gosiBase * 0.01).toFixed(2)) : 0
-    }
-  };
-};
-
-export default function GOSICalculator({ employee, salaryComponents, onCalculate }) {
-  const gosiDetails = calculateGOSI(employee, salaryComponents);
+export default function GOSICalculator({ employee, salaryComponents, gosiTiers, onCalculate }) {
+  const gosi = calculateGOSI(
+    { ...employee, ...(salaryComponents || {}) },
+    { tiers: gosiTiers },
+    MATRIX_CONFIG
+  );
 
   React.useEffect(() => {
-    if (onCalculate) {
-      onCalculate(gosiDetails);
-    }
-  }, [employee, salaryComponents]);
+    if (onCalculate) onCalculate(gosi);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [employee, salaryComponents, gosiTiers]);
+
+  if (!gosi.applicable) {
+    return (
+      <div className="bg-slate-50 rounded-xl p-6 border border-slate-200">
+        <h3 className="font-semibold text-slate-900">GOSI</h3>
+        <p className="text-sm text-slate-500 mt-1">
+          This employee is marked as exempt from GOSI contributions.
+        </p>
+      </div>
+    );
+  }
+
+  const Row = ({ label, value, tone = 'text-slate-700', bold }) => (
+    <div className="flex justify-between items-center py-2 border-b border-blue-100">
+      <span className={`text-sm ${bold ? 'text-slate-600' : 'text-xs text-slate-500'}`}>{label}</span>
+      <span className={`${bold ? 'font-semibold' : 'font-medium'} ${tone}`}>
+        {value.toLocaleString()} SAR
+      </span>
+    </div>
+  );
 
   return (
     <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-100">
@@ -86,71 +48,45 @@ export default function GOSICalculator({ employee, salaryComponents, onCalculate
         <div>
           <h3 className="font-semibold text-slate-900">GOSI Calculation</h3>
           <p className="text-xs text-slate-500">
-            {gosiDetails.isSaudi ? 'Saudi National' : 'Non-Saudi Expatriate'}
+            {gosi.isSaudi ? 'Saudi National' : 'Non-Saudi Expatriate'}
+            {gosi.tierApplied ? ` · ${gosi.tierApplied}` : ''}
           </p>
         </div>
       </div>
 
-      <div className="space-y-3">
-        <div className="flex justify-between items-center py-2 border-b border-blue-100">
-          <span className="text-sm text-slate-600">Calculation Base</span>
-          <span className="font-semibold text-slate-900">{gosiDetails.gosiBase.toLocaleString()} SAR</span>
-        </div>
-        
-        {gosiDetails.isSaudi && (
-          <>
-            <div className="flex justify-between items-center py-2 border-b border-blue-100">
-              <span className="text-xs text-slate-500">• Annuities (Employee 10%)</span>
-              <span className="font-medium text-slate-700">
-                -{gosiDetails.breakdown.annuities_employee.toLocaleString()} SAR
-              </span>
-            </div>
-            <div className="flex justify-between items-center py-2 border-b border-blue-100">
-              <span className="text-xs text-slate-500">• Annuities (Employer 9%)</span>
-              <span className="font-medium text-slate-700">
-                {gosiDetails.breakdown.annuities_employer.toLocaleString()} SAR
-              </span>
-            </div>
-          </>
-        )}
-        
-        <div className="flex justify-between items-center py-2 border-b border-blue-100">
-          <span className="text-xs text-slate-500">• Occupational Hazards (2%)</span>
-          <span className="font-medium text-slate-700">{gosiDetails.breakdown.hazards.toLocaleString()} SAR</span>
-        </div>
-        
-        {gosiDetails.isSaudi && (
-          <div className="flex justify-between items-center py-2 border-b border-blue-100">
-            <span className="text-xs text-slate-500">• SANED (1%)</span>
-            <span className="font-medium text-slate-700">{gosiDetails.breakdown.saned.toLocaleString()} SAR</span>
-          </div>
-        )}
-        
-        <div className="flex justify-between items-center py-2 border-b border-blue-100 mt-2">
-          <span className="text-sm text-slate-600">Employee Share ({gosiDetails.isSaudi ? '10%' : '0%'})</span>
-          <span className="font-semibold text-red-600">-{gosiDetails.employeeShare.toLocaleString()} SAR</span>
-        </div>
-        
-        <div className="flex justify-between items-center py-2 border-b border-blue-100">
-          <span className="text-sm text-slate-600">Employer Share ({gosiDetails.isSaudi ? '12%' : '2%'})</span>
-          <span className="font-semibold text-blue-600">{gosiDetails.employerShare.toLocaleString()} SAR</span>
-        </div>
-        
+      <div className="space-y-1">
+        <Row label="Calculation Base" value={gosi.base} bold />
+        <Row
+          label={`Employee Share (${(gosi.employeeRate * 100).toFixed(1)}%)`}
+          value={gosi.employeeShare}
+          tone="text-red-600"
+          bold
+        />
+        <Row
+          label={`Employer Share (${(gosi.employerRate * 100).toFixed(1)}%)`}
+          value={gosi.employerShare}
+          tone="text-blue-600"
+          bold
+        />
         <div className="flex justify-between items-center py-3 bg-white rounded-lg px-3 mt-4">
           <span className="font-semibold text-slate-900">Total GOSI Contribution</span>
-          <span className="font-bold text-lg text-indigo-600">{gosiDetails.totalGOSI.toLocaleString()} SAR</span>
+          <span className="font-bold text-lg text-indigo-600">
+            {gosi.total.toLocaleString()} SAR
+          </span>
         </div>
       </div>
 
-      <div className="mt-4 p-3 bg-white rounded-lg border border-blue-100">
-        <p className="text-xs text-slate-500 leading-relaxed">
-          <strong>Note:</strong> {employee?.gosi_salary_basis > 0 ? (
-            <>GOSI calculation uses the predefined GOSI Salary Basis from employee record ({employee.gosi_salary_basis.toLocaleString()} SAR).</>
-          ) : (
-            <>GOSI base is calculated on Basic Salary + Housing Allowance, capped at 45,000 SAR as per Saudi GOSI regulations.</>
-          )}
-        </p>
-      </div>
+      {/* Data-quality warnings must be visible to the operator, not swallowed. */}
+      {gosi.warnings.length > 0 && (
+        <div className="mt-4 space-y-2">
+          {gosi.warnings.map((warning, index) => (
+            <div key={index} className="flex gap-2 p-3 bg-amber-50 border border-amber-200 rounded-lg">
+              <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <p className="text-xs text-amber-900 leading-relaxed">{warning}</p>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
