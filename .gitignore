@@ -1,6 +1,11 @@
 #env
 .env
 .env.*
+!.env.example
+
+# Vercel CLI state. project.json carries the project and org ids and is created
+# by `vercel link` / `vercel deploy`.
+.vercel
 
 # Logs
 logs
